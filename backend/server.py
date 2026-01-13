@@ -273,7 +273,14 @@ async def verify_otp(login: UserLogin):
     if otp_record["otp"] != login.otp:
         raise HTTPException(status_code=400, detail="Invalid OTP")
     
-    if datetime.now(timezone.utc) > otp_record["expires_at"]:
+    # Handle datetime comparison - convert to UTC if needed
+    expires_at = otp_record["expires_at"]
+    if isinstance(expires_at, str):
+        expires_at = datetime.fromisoformat(expires_at)
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    
+    if datetime.now(timezone.utc) > expires_at:
         raise HTTPException(status_code=400, detail="OTP expired")
     
     # Check if user exists
