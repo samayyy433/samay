@@ -70,19 +70,19 @@ function ProfilePage({ user, onLogout, setUser }) {
 
       <div className="max-w-3xl mx-auto px-6 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold">My Profile</h1>
+          <h1 className="text-4xl font-bold text-blue-600">My Profile</h1>
           <p className="text-gray-600 mt-2">Manage your account information</p>
         </div>
 
         {message && (
-          <div className={`mb-6 p-4 rounded-xl border ${message.includes('success') ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`} data-testid="message">
+          <div className={`mb-6 p-4 rounded-xl border-2 ${message.includes('success') ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`} data-testid="message">
             {message}
           </div>
         )}
 
         {/* Profile Info */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-8 mb-6">
-          <h2 className="text-2xl font-bold mb-6">Profile Information</h2>
+        <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 mb-6">
+          <h2 className="text-2xl font-bold text-blue-600 mb-6">Profile Information</h2>
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
@@ -123,7 +123,7 @@ function ProfilePage({ user, onLogout, setUser }) {
               onClick={updateProfile}
               disabled={loading}
               data-testid="update-profile-button"
-              className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+              className="w-full bg-blue-600 text-white py-3 rounded-full font-semibold hover:bg-blue-700 transition disabled:opacity-50"
             >
               {loading ? 'Updating...' : 'Update Profile'}
             </button>
@@ -131,10 +131,10 @@ function ProfilePage({ user, onLogout, setUser }) {
         </div>
 
         {/* Aadhaar Verification */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-8">
-          <h2 className="text-2xl font-bold mb-6">Aadhaar Verification</h2>
+        <div className="bg-white border-2 border-gray-200 rounded-2xl p-8">
+          <h2 className="text-2xl font-bold text-blue-600 mb-6">Aadhaar Verification</h2>
           <div className="mb-4">
-            <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold border ${
+            <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold border-2 ${
               user.aadhaar_verified
                 ? 'bg-green-100 text-green-700 border-green-200'
                 : 'bg-yellow-100 text-yellow-700 border-yellow-200'
@@ -161,7 +161,7 @@ function ProfilePage({ user, onLogout, setUser }) {
               </label>
             </div>
             {aadhaarImage && (
-              <div className="border border-gray-200 rounded-xl p-4">
+              <div className="border-2 border-gray-200 rounded-xl p-4">
                 <img
                   src={aadhaarImage}
                   alt="Aadhaar preview"
@@ -173,7 +173,7 @@ function ProfilePage({ user, onLogout, setUser }) {
               onClick={uploadAadhaar}
               disabled={loading || !aadhaarImage}
               data-testid="upload-aadhaar-button"
-              className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+              className="w-full bg-blue-600 text-white py-3 rounded-full font-semibold hover:bg-blue-700 transition disabled:opacity-50"
             >
               {loading ? 'Uploading...' : 'Upload Aadhaar'}
             </button>
