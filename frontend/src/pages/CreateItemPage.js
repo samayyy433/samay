@@ -76,11 +76,11 @@ function CreateItemPage({ user, onLogout }) {
         <div className="mb-6">
           <button
             onClick={() => navigate(-1)}
-            className="text-gray-600 hover:text-black mb-2"
+            className="text-blue-600 hover:text-blue-700 mb-2 font-medium"
           >
             ← Back
           </button>
-          <h1 className="text-4xl font-bold">List Your Item</h1>
+          <h1 className="text-4xl font-bold text-blue-600">List Your Item</h1>
           <p className="text-gray-600 mt-2">AI will estimate the value automatically</p>
         </div>
 

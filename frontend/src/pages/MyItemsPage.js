@@ -44,13 +44,13 @@ function MyItemsPage({ user, onLogout }) {
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-bold">My Items</h1>
+            <h1 className="text-4xl font-bold text-blue-600">My Items</h1>
             <p className="text-gray-600 mt-2">Manage your listings</p>
           </div>
           <button
             onClick={() => navigate('/create-item')}
             data-testid="add-item-button"
-            className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+            className="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition"
           >
             + Add Item
           </button>
@@ -70,7 +70,7 @@ function MyItemsPage({ user, onLogout }) {
             <p className="text-gray-500 text-xl mb-6">You haven't listed any items yet.</p>
             <button
               onClick={() => navigate('/create-item')}
-              className="bg-blue-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+              className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition"
             >
               List Your First Item
             </button>
@@ -80,7 +80,7 @@ function MyItemsPage({ user, onLogout }) {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="bg-white border border-gray-200 rounded-2xl overflow-hidden group"
+                className="bg-white border-2 border-gray-200 rounded-2xl overflow-hidden group"
                 data-testid={`my-item-${item.id}`}
               >
                 <div className="aspect-square overflow-hidden bg-gray-100">
@@ -91,16 +91,11 @@ function MyItemsPage({ user, onLogout }) {
                   />
                 </div>
                 <div className="p-4">
-                  <h3 className="font-semibold text-lg mb-2 line-clamp-2">{item.title}</h3>
+                  <h3 className="font-bold text-lg mb-2 line-clamp-2">{item.title}</h3>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-blue-600 font-bold text-sm">
-                      ₹{item.estimated_value_min} - ₹{item.estimated_value_max}
-                    </span>
-                    <span className="text-xs bg-gray-100 px-2 py-1 rounded-lg capitalize">
+                    <span className="text-xs bg-gray-100 px-3 py-1 rounded-lg capitalize">
                       {item.condition.replace('_', ' ')}
                     </span>
-                  </div>
-                  <div className="mb-3">
                     <span className={`text-xs px-3 py-1 rounded-full font-medium ${
                       item.status === 'available' 
                         ? 'bg-green-100 text-green-700' 
@@ -112,14 +107,14 @@ function MyItemsPage({ user, onLogout }) {
                   <div className="flex space-x-2">
                     <button
                       onClick={() => navigate(`/item/${item.id}`)}
-                      className="flex-1 bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition text-sm font-medium"
+                      className="flex-1 bg-blue-600 text-white py-2.5 rounded-full hover:bg-blue-700 transition text-sm font-semibold"
                       data-testid={`view-button-${item.id}`}
                     >
                       View
                     </button>
                     <button
                       onClick={() => deleteItem(item.id)}
-                      className="px-4 bg-red-50 text-red-600 border border-red-200 py-2 rounded-xl hover:bg-red-100 transition text-sm font-medium"
+                      className="px-4 bg-red-50 text-red-600 border-2 border-red-200 py-2.5 rounded-full hover:bg-red-100 transition text-sm font-semibold"
                       data-testid={`delete-button-${item.id}`}
                     >
                       Delete
