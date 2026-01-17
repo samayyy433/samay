@@ -71,32 +71,32 @@ function HomePage({ user, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-dark-bg">
       {/* Top Navigation */}
-      <nav className="bg-gradient-to-r from-silver-400 to-silver-500 text-white shadow-md">
+      <nav className="bg-dark-bg border-b-2 border-dark-border text-text-primary shadow-lg">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
-            <div className="text-2xl font-bold">DeaLiT</div>
+            <div className="text-2xl font-bold text-orange-primary">DeaLiT</div>
             <div className="flex items-center space-x-6">
-              <button onClick={() => navigate('/')} className="hover:text-silver-100 transition font-medium" data-testid="nav-home">
+              <button onClick={() => navigate('/')} className="hover:text-orange-primary transition font-medium" data-testid="nav-home">
                 Home
               </button>
-              <button onClick={() => navigate('/my-items')} className="hover:text-silver-100 transition font-medium" data-testid="nav-my-listings">
+              <button onClick={() => navigate('/my-items')} className="hover:text-orange-primary transition font-medium" data-testid="nav-my-listings">
                 My Listings
               </button>
-              <button onClick={() => navigate('/barters')} className="hover:text-silver-100 transition font-medium" data-testid="nav-messages">
+              <button onClick={() => navigate('/barters')} className="hover:text-orange-primary transition font-medium" data-testid="nav-messages">
                 Messages
               </button>
-              <button onClick={() => navigate('/barters')} className="hover:text-silver-100 transition font-medium" data-testid="nav-my-swaps">
+              <button onClick={() => navigate('/barters')} className="hover:text-orange-primary transition font-medium" data-testid="nav-my-swaps">
                 My Swaps
               </button>
-              <button onClick={() => navigate('/support')} className="hover:text-silver-100 transition font-medium" data-testid="nav-support">
+              <button onClick={() => navigate('/support')} className="hover:text-orange-primary transition font-medium" data-testid="nav-support">
                 Support
               </button>
-              <button onClick={() => navigate('/profile')} className="hover:text-silver-100 transition font-medium" data-testid="nav-profile">
+              <button onClick={() => navigate('/profile')} className="hover:text-orange-primary transition font-medium" data-testid="nav-profile">
                 Profile
               </button>
-              <button onClick={onLogout} className="ml-4 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full font-medium transition" data-testid="logout-button">
+              <button onClick={onLogout} className="ml-4 bg-orange-primary hover:bg-orange-hover text-white px-4 py-2 rounded-full font-medium transition" data-testid="logout-button">
                 Logout
               </button>
             </div>
@@ -117,13 +117,13 @@ function HomePage({ user, onLogout }) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-                  className="w-full px-6 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full px-6 py-3 bg-dark-card border-2 border-dark-border text-text-primary rounded-full focus:ring-2 focus:ring-orange-primary focus:border-orange-primary outline-none"
                 />
               </div>
               <button
                 onClick={handleSearch}
                 data-testid="search-button"
-                className="bg-gradient-to-r from-silver-400 to-silver-500 text-white px-8 py-3 rounded-full font-semibold hover:from-silver-500 hover:to-silver-600 transition shadow-md"
+                className="bg-orange-primary text-white px-8 py-3 rounded-full font-semibold hover:bg-orange-hover transition shadow-lg"
               >
                 Search
               </button>
@@ -133,13 +133,13 @@ function HomePage({ user, onLogout }) {
 
         {/* Tagline */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700 mb-6">
+          <h1 className="text-4xl md:text-5xl font-bold text-orange-primary mb-6">
             Someone's waste is someone else's treasure
           </h1>
           <button
             onClick={() => navigate('/create-item')}
             data-testid="list-item-button"
-            className="bg-gradient-to-r from-silver-400 to-silver-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:from-silver-500 hover:to-silver-600 transition shadow-lg"
+            className="bg-orange-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-hover transition shadow-lg"
           >
             + List Your Item
           </button>
@@ -147,14 +147,14 @@ function HomePage({ user, onLogout }) {
 
         {/* Browse Categories */}
         <div className="mb-12">
-          <h2 className="text-3xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700 mb-8">Browse Categories</h2>
+          <h2 className="text-3xl font-bold text-center text-orange-light mb-8">Browse Categories</h2>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
             {categories.map((cat) => (
               <button
                 key={cat.value}
                 onClick={() => handleCategoryClick(cat.value)}
-                className={`bg-white border-2 rounded-2xl overflow-hidden hover:shadow-lg transition ${
-                  selectedCategory === cat.value ? 'border-silver-500 ring-2 ring-silver-300' : 'border-gray-200'
+                className={`bg-dark-card border-2 rounded-2xl overflow-hidden hover:shadow-xl transition ${
+                  selectedCategory === cat.value ? 'border-orange-primary ring-2 ring-orange-primary' : 'border-dark-border'
                 }`}
                 data-testid={`category-${cat.value}`}
               >
@@ -166,7 +166,7 @@ function HomePage({ user, onLogout }) {
                   />
                 </div>
                 <div className="p-4">
-                  <div className="font-bold text-lg text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700">{cat.name}</div>
+                  <div className="font-bold text-lg text-orange-light">{cat.name}</div>
                 </div>
               </button>
             ))}
@@ -175,29 +175,29 @@ function HomePage({ user, onLogout }) {
 
         {/* Items Near You */}
         <div>
-          <h2 className="text-3xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700 mb-8">Items Near You</h2>
+          <h2 className="text-3xl font-bold text-center text-orange-light mb-8">Items Near You</h2>
           
           {loading ? (
             <div className="text-center py-20">
               <div className="inline-flex space-x-2">
-                <div className="w-3 h-3 bg-silver-500 rounded-full animate-bounce"></div>
-                <div className="w-3 h-3 bg-silver-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-                <div className="w-3 h-3 bg-silver-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce"></div>
+                <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
               </div>
             </div>
           ) : items.length === 0 ? (
-            <div className="text-center py-20 bg-white border border-gray-200 rounded-2xl">
-              <p className="text-gray-500 text-lg">No items found. Try adjusting your search or category.</p>
+            <div className="text-center py-20 bg-dark-card border-2 border-dark-border rounded-2xl">
+              <p className="text-text-secondary text-lg">No items found. Try adjusting your search or category.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-testid="items-grid">
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white border-2 border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition"
+                  className="bg-dark-card border-2 border-dark-border rounded-2xl overflow-hidden hover:shadow-xl hover:border-orange-primary transition"
                   data-testid={`item-card-${item.id}`}
                 >
-                  <div className="aspect-square overflow-hidden bg-gray-100 cursor-pointer" onClick={() => navigate(`/item/${item.id}`)}>
+                  <div className="aspect-square overflow-hidden bg-dark-bg cursor-pointer" onClick={() => navigate(`/item/${item.id}`)}>
                     <img
                       src={item.images[0]}
                       alt={item.title}
@@ -205,14 +205,14 @@ function HomePage({ user, onLogout }) {
                     />
                   </div>
                   <div className="p-4">
-                    <h3 className="font-bold text-lg mb-1 line-clamp-1">{item.title}</h3>
-                    <p className="text-sm text-gray-600 mb-1">
+                    <h3 className="font-bold text-lg mb-1 line-clamp-1 text-text-primary">{item.title}</h3>
+                    <p className="text-sm text-text-secondary mb-1">
                       {item.user_city || 'India'} - <span className="capitalize">{item.condition.replace('_', ' ')}</span>
                     </p>
                     <button
                       onClick={() => navigate(`/item/${item.id}`)}
                       data-testid={`propose-swap-${item.id}`}
-                      className="w-full mt-3 bg-gradient-to-r from-silver-400 to-silver-500 text-white py-2.5 rounded-full font-bold hover:from-silver-500 hover:to-silver-600 transition shadow-md"
+                      className="w-full mt-3 bg-orange-primary text-white py-2.5 rounded-full font-bold hover:bg-orange-hover transition shadow-md"
                     >
                       Propose Swap
                     </button>
@@ -224,45 +224,45 @@ function HomePage({ user, onLogout }) {
         </div>
 
         {/* How It Works */}
-        <div className="mt-20 py-16 border-t-2 border-gray-200">
-          <h2 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700 mb-12">How It Works</h2>
+        <div className="mt-20 py-16 border-t-2 border-dark-border">
+          <h2 className="text-4xl font-bold text-center text-orange-light mb-12">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             <div className="text-center">
-              <div className="w-24 h-24 bg-gradient-to-br from-silver-400 to-silver-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
+              <div className="w-24 h-24 bg-orange-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
                 1
               </div>
-              <h3 className="text-2xl font-bold text-silver-700 mb-3">List Your Item</h3>
-              <p className="text-gray-600">Add your item to the app.</p>
+              <h3 className="text-2xl font-bold text-orange-light mb-3">List Your Item</h3>
+              <p className="text-text-secondary">Add your item to the app.</p>
             </div>
 
             <div className="text-center">
-              <div className="w-24 h-24 bg-gradient-to-br from-silver-400 to-silver-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
+              <div className="w-24 h-24 bg-orange-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
                 2
               </div>
-              <h3 className="text-2xl font-bold text-silver-700 mb-3">Propose a Swap</h3>
-              <p className="text-gray-600">Find and offer an exchange.</p>
+              <h3 className="text-2xl font-bold text-orange-light mb-3">Propose a Swap</h3>
+              <p className="text-text-secondary">Find and offer an exchange.</p>
             </div>
 
             <div className="text-center">
-              <div className="w-24 h-24 bg-gradient-to-br from-silver-400 to-silver-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
+              <div className="w-24 h-24 bg-orange-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
                 3
               </div>
-              <h3 className="text-2xl font-bold text-silver-700 mb-3">Exchange & Enjoy</h3>
-              <p className="text-gray-600">Meet up and swap your items.</p>
+              <h3 className="text-2xl font-bold text-orange-light mb-3">Exchange & Enjoy</h3>
+              <p className="text-text-secondary">Meet up and swap your items.</p>
             </div>
           </div>
         </div>
 
         {/* Footer Links */}
-        <div className="mt-12 pt-8 border-t border-gray-300 text-center">
-          <div className="flex justify-center space-x-8 text-gray-600 text-sm">
-            <button className="hover:text-silver-600">About</button>
-            <button className="hover:text-silver-600">Safety Tips</button>
-            <button onClick={() => navigate('/support')} className="hover:text-silver-600">Contact Us</button>
-            <button className="hover:text-silver-600">Privacy Policy</button>
-            <button className="hover:text-silver-600">Terms & Conditions</button>
+        <div className="mt-12 pt-8 border-t border-dark-border text-center">
+          <div className="flex justify-center space-x-8 text-text-secondary text-sm">
+            <button className="hover:text-orange-primary">About</button>
+            <button className="hover:text-orange-primary">Safety Tips</button>
+            <button onClick={() => navigate('/support')} className="hover:text-orange-primary">Contact Us</button>
+            <button className="hover:text-orange-primary">Privacy Policy</button>
+            <button className="hover:text-orange-primary">Terms & Conditions</button>
           </div>
-          <p className="text-gray-500 text-sm mt-4">© 2026 DeaLiT. All rights reserved.</p>
+          <p className="text-text-muted text-sm mt-4">© 2026 DeaLiT. All rights reserved.</p>
         </div>
       </div>
     </div>
