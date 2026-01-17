@@ -175,14 +175,14 @@ function HomePage({ user, onLogout }) {
 
         {/* Items Near You */}
         <div>
-          <h2 className="text-3xl font-bold text-center text-blue-600 mb-8">Items Near You</h2>
+          <h2 className="text-3xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700 mb-8">Items Near You</h2>
           
           {loading ? (
             <div className="text-center py-20">
               <div className="inline-flex space-x-2">
-                <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce"></div>
-                <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-                <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                <div className="w-3 h-3 bg-silver-500 rounded-full animate-bounce"></div>
+                <div className="w-3 h-3 bg-silver-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                <div className="w-3 h-3 bg-silver-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
               </div>
             </div>
           ) : items.length === 0 ? (
@@ -212,7 +212,7 @@ function HomePage({ user, onLogout }) {
                     <button
                       onClick={() => navigate(`/item/${item.id}`)}
                       data-testid={`propose-swap-${item.id}`}
-                      className="w-full mt-3 bg-blue-600 text-white py-2.5 rounded-full font-bold hover:bg-blue-700 transition"
+                      className="w-full mt-3 bg-gradient-to-r from-silver-400 to-silver-500 text-white py-2.5 rounded-full font-bold hover:from-silver-500 hover:to-silver-600 transition shadow-md"
                     >
                       Propose Swap
                     </button>
