@@ -13,11 +13,31 @@ function HomePage({ user, onLogout }) {
   const [selectedCategory, setSelectedCategory] = useState('');
 
   const categories = [
-    { name: 'Electronics', value: 'electronics' },
-    { name: 'Books', value: 'books' },
-    { name: 'Furniture', value: 'furniture' },
-    { name: 'Fashion', value: 'fashion' },
-    { name: 'Vehicles', value: 'vehicles' }
+    { 
+      name: 'Electronics', 
+      value: 'electronics',
+      image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=400&fit=crop'
+    },
+    { 
+      name: 'Books', 
+      value: 'books',
+      image: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=400&fit=crop'
+    },
+    { 
+      name: 'Furniture', 
+      value: 'furniture',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=400&fit=crop'
+    },
+    { 
+      name: 'Fashion', 
+      value: 'fashion',
+      image: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&h=400&fit=crop'
+    },
+    { 
+      name: 'Vehicles', 
+      value: 'vehicles',
+      image: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=400&h=400&fit=crop'
+    }
   ];
 
   useEffect(() => {
