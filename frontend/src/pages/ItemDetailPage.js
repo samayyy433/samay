@@ -10,15 +10,20 @@ function ItemDetailPage({ user, onLogout }) {
   const { itemId } = useParams();
   const navigate = useNavigate();
   const [item, setItem] = useState(null);
-  const [myItems, setMyItems] = useState([]);
-  const [suggestions, setSuggestions] = useState([]);
-  const [selectedItemId, setSelectedItemId] = useState('');
   const [loading, setLoading] = useState(true);
   const [currentImage, setCurrentImage] = useState(0);
+  const [showBarterForm, setShowBarterForm] = useState(false);
+  const [barterItem, setBarterItem] = useState({
+    title: '',
+    description: '',
+    condition: 'good',
+    category: ''
+  });
+  const [barterImages, setBarterImages] = useState([]);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     fetchItemDetails();
-    fetchMyItems();
   }, [itemId]);
 
   const fetchItemDetails = async () => {
@@ -26,7 +31,6 @@ function ItemDetailPage({ user, onLogout }) {
       const response = await axios.get(`${API}/items/${itemId}`);
       setItem(response.data);
       setCurrentImage(0);
-      fetchSuggestions();
     } catch (error) {
       console.error('Failed to fetch item:', error);
     } finally {
@@ -34,39 +38,61 @@ function ItemDetailPage({ user, onLogout }) {
     }
   };
 
-  const fetchMyItems = async () => {
-    try {
-      const response = await axios.get(`${API}/items/my`);
-      setMyItems(response.data.filter((i) => i.status === 'available'));
-    } catch (error) {
-      console.error('Failed to fetch my items:', error);
-    }
-  };
-
-  const fetchSuggestions = async () => {
-    try {
-      const response = await axios.get(`${API}/items/${itemId}/suggestions`);
-      setSuggestions(response.data);
-    } catch (error) {
-      console.error('Failed to fetch suggestions:', error);
-    }
-  };
-
-  const sendBarterRequest = async () => {
-    if (!selectedItemId) {
-      alert('Please select an item to offer');
+  const handleBarterImageUpload = (e) => {
+    const files = Array.from(e.target.files);
+    
+    if (barterImages.length + files.length > 10) {
+      alert('Maximum 10 images allowed');
       return;
     }
 
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setBarterImages((prev) => [...prev, reader.result]);
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const removeBarterImage = (index) => {
+    setBarterImages((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const sendBarterRequest = async () => {
+    if (!barterItem.title || !barterItem.description) {
+      alert('Please fill in all required fields');
+      return;
+    }
+
+    if (barterImages.length < 6) {
+      alert('Please upload at least 6 images of your item');
+      return;
+    }
+
+    setSubmitting(true);
+
     try {
+      // First create the item user is offering
+      const itemResponse = await axios.post(`${API}/items`, {
+        ...barterItem,
+        images: barterImages
+      });
+
+      const offeredItemId = itemResponse.data.id;
+
+      // Then create barter request
       await axios.post(`${API}/barters`, {
-        offered_item_id: selectedItemId,
+        offered_item_id: offeredItemId,
         requested_item_id: itemId
       });
+
       alert('Barter request sent successfully!');
       navigate('/barters');
     } catch (error) {
       alert(error.response?.data?.detail || 'Failed to send barter request');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -98,143 +124,234 @@ function ItemDetailPage({ user, onLogout }) {
           ← Back
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          {/* Images */}
-          <div>
-            <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden mb-4">
-              <div className="aspect-square">
-                <img
-                  src={item.images[currentImage]}
-                  alt={item.title}
-                  className="w-full h-full object-cover"
-                  data-testid="main-image"
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-6 gap-2">
-              {item.images.map((img, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentImage(index)}
-                  className={`aspect-square rounded-xl overflow-hidden border-2 transition ${
-                    currentImage === index ? 'border-blue-600' : 'border-gray-200'
-                  }`}
-                  data-testid={`thumbnail-${index}`}
-                >
+        {!showBarterForm ? (
+          // Item Details View
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Images */}
+            <div>
+              <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden mb-4">
+                <div className="aspect-square">
                   <img
-                    src={img}
-                    alt={`Thumbnail ${index + 1}`}
+                    src={item.images[currentImage]}
+                    alt={item.title}
                     className="w-full h-full object-cover"
+                    data-testid="main-image"
                   />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Details */}
-          <div>
-            <div className="bg-white border border-gray-200 rounded-2xl p-8">
-              <h1 className="text-4xl font-bold mb-4" data-testid="item-title">{item.title}</h1>
-              <div className="mb-6">
-                <span className="text-3xl text-blue-600 font-bold" data-testid="item-value">
-                  ₹{item.estimated_value_min} - ₹{item.estimated_value_max}
-                </span>
-              </div>
-              
-              <div className="space-y-4 mb-6 pb-6 border-b border-gray-200">
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-600 font-medium">Condition:</span>
-                  <span className="bg-gray-100 px-4 py-2 rounded-lg font-medium capitalize">
-                    {item.condition.replace('_', ' ')}
-                  </span>
-                </div>
-                {item.category && (
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-600 font-medium">Category:</span>
-                    <span className="font-medium">{item.category}</span>
-                  </div>
-                )}
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-600 font-medium">Owner:</span>
-                  <span className="font-medium">{item.user_name}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-600 font-medium">Location:</span>
-                  <span className="font-medium">{item.user_city || 'India'}</span>
                 </div>
               </div>
-
-              <div className="mb-6">
-                <h3 className="font-bold text-lg mb-3">Description</h3>
-                <p className="text-gray-700 leading-relaxed" data-testid="item-description">{item.description}</p>
-              </div>
-
-              {/* Barter Request */}
-              {myItems.length > 0 ? (
-                <div className="pt-6 border-t border-gray-200">
-                  <h3 className="font-bold text-lg mb-4">Request Barter</h3>
-                  <select
-                    value={selectedItemId}
-                    onChange={(e) => setSelectedItemId(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl mb-4 focus:ring-2 focus:ring-blue-500 outline-none"
-                    data-testid="select-my-item"
-                  >
-                    <option value="">Select your item to offer</option>
-                    {myItems.map((myItem) => (
-                      <option key={myItem.id} value={myItem.id}>
-                        {myItem.title} (₹{myItem.estimated_value_min}-{myItem.estimated_value_max})
-                      </option>
-                    ))}
-                  </select>
+              <div className="grid grid-cols-6 gap-2">
+                {item.images.map((img, index) => (
                   <button
-                    onClick={sendBarterRequest}
-                    data-testid="send-barter-request-button"
-                    className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+                    key={index}
+                    onClick={() => setCurrentImage(index)}
+                    className={`aspect-square rounded-xl overflow-hidden border-2 transition ${
+                      currentImage === index ? 'border-blue-600' : 'border-gray-200'
+                    }`}
+                    data-testid={`thumbnail-${index}`}
                   >
-                    Send Barter Request
-                  </button>
-                </div>
-              ) : (
-                <div className="pt-6 border-t border-gray-200">
-                  <p className="text-gray-600 mb-4">List an item first to request a barter.</p>
-                  <button
-                    onClick={() => navigate('/create-item')}
-                    className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
-                  >
-                    List Your Item
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Suggestions */}
-        {suggestions.length > 0 && (
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Your Items in Similar Range</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4" data-testid="suggestions-grid">
-              {suggestions.map((suggestion) => (
-                <div
-                  key={suggestion.id}
-                  className="bg-white border border-gray-200 rounded-2xl overflow-hidden cursor-pointer hover:shadow-lg transition"
-                  data-testid={`suggestion-${suggestion.id}`}
-                >
-                  <div className="aspect-square">
                     <img
-                      src={suggestion.images[0]}
-                      alt={suggestion.title}
+                      src={img}
+                      alt={`Thumbnail ${index + 1}`}
                       className="w-full h-full object-cover"
                     />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Details */}
+            <div>
+              <div className="bg-white border border-gray-200 rounded-2xl p-8">
+                <h1 className="text-4xl font-bold mb-6" data-testid="item-title">{item.title}</h1>
+                
+                <div className="space-y-4 mb-6 pb-6 border-b border-gray-200">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600 font-medium">Condition:</span>
+                    <span className="bg-gray-100 px-4 py-2 rounded-lg font-medium capitalize">
+                      {item.condition.replace('_', ' ')}
+                    </span>
                   </div>
-                  <div className="p-3">
-                    <h4 className="font-semibold text-sm mb-1 line-clamp-1">{suggestion.title}</h4>
-                    <p className="text-blue-600 text-sm font-bold">
-                      ₹{suggestion.estimated_value_min} - {suggestion.estimated_value_max}
-                    </p>
+                  {item.category && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600 font-medium">Category:</span>
+                      <span className="font-medium">{item.category}</span>
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600 font-medium">Owner:</span>
+                    <span className="font-medium">{item.user_name}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600 font-medium">Location:</span>
+                    <span className="font-medium">{item.user_city || 'India'}</span>
                   </div>
                 </div>
-              ))}
+
+                <div className="mb-8">
+                  <h3 className="font-bold text-lg mb-3">Description</h3>
+                  <p className="text-gray-700 leading-relaxed" data-testid="item-description">{item.description}</p>
+                </div>
+
+                {/* Barter Button */}
+                <button
+                  onClick={() => setShowBarterForm(true)}
+                  data-testid="barter-button"
+                  className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition"
+                >
+                  🔄 Barter This Item
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          // Barter Form View
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white border border-gray-200 rounded-2xl p-8">
+              <div className="mb-6">
+                <button
+                  onClick={() => setShowBarterForm(false)}
+                  className="text-gray-600 hover:text-black mb-4"
+                >
+                  ← Back to Item
+                </button>
+                <h2 className="text-3xl font-bold">What Are You Offering?</h2>
+                <p className="text-gray-600 mt-2">Upload your item to barter for <strong>{item.title}</strong></p>
+              </div>
+
+              <div className="space-y-6">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Item Title *
+                  </label>
+                  <input
+                    type="text"
+                    data-testid="barter-title-input"
+                    value={barterItem.title}
+                    onChange={(e) => setBarterItem({ ...barterItem, title: e.target.value })}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    placeholder="e.g., Samsung Galaxy S21"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Description *
+                  </label>
+                  <textarea
+                    data-testid="barter-description-input"
+                    value={barterItem.description}
+                    onChange={(e) => setBarterItem({ ...barterItem, description: e.target.value })}
+                    rows="4"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    placeholder="Describe what you're offering..."
+                    required
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Condition *
+                    </label>
+                    <select
+                      data-testid="barter-condition-select"
+                      value={barterItem.condition}
+                      onChange={(e) => setBarterItem({ ...barterItem, condition: e.target.value })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                    >
+                      <option value="new">New</option>
+                      <option value="like_new">Like New</option>
+                      <option value="good">Good</option>
+                      <option value="fair">Fair</option>
+                      <option value="poor">Poor</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Category (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      data-testid="barter-category-input"
+                      value={barterItem.category}
+                      onChange={(e) => setBarterItem({ ...barterItem, category: e.target.value })}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                      placeholder="e.g., Electronics"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Photos * (Minimum 6, Maximum 10)
+                  </label>
+                  <div className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-blue-500 transition">
+                    <input
+                      type="file"
+                      data-testid="barter-image-upload"
+                      multiple
+                      accept="image/*"
+                      onChange={handleBarterImageUpload}
+                      className="hidden"
+                      id="barter-image-upload"
+                    />
+                    <label htmlFor="barter-image-upload" className="cursor-pointer">
+                      <div className="text-4xl mb-2">📷</div>
+                      <p className="text-gray-600 font-medium">Click to upload images</p>
+                      <p className="text-sm text-gray-500 mt-1">
+                        {barterImages.length} / 10 uploaded (Min: 6)
+                      </p>
+                    </label>
+                  </div>
+                </div>
+
+                {barterImages.length > 0 && (
+                  <div className="grid grid-cols-3 md:grid-cols-5 gap-4">
+                    {barterImages.map((img, index) => (
+                      <div key={index} className="relative group aspect-square">
+                        <img
+                          src={img}
+                          alt={`Upload ${index + 1}`}
+                          className="w-full h-full object-cover rounded-xl"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeBarterImage(index)}
+                          className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-7 h-7 flex items-center justify-center opacity-0 group-hover:opacity-100 transition font-bold"
+                          data-testid={`remove-barter-image-${index}`}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-xl text-sm">
+                  <strong>🤖 AI Powered:</strong> Our AI will estimate your item's value to ensure fair exchange
+                </div>
+
+                <div className="flex space-x-4 pt-4">
+                  <button
+                    onClick={sendBarterRequest}
+                    disabled={submitting}
+                    data-testid="send-barter-request-button"
+                    className="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+                  >
+                    {submitting ? 'Sending Request...' : 'Send Barter Request'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowBarterForm(false)}
+                    className="px-8 py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition font-medium"
+                    data-testid="cancel-barter-button"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}
