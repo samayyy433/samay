@@ -7,10 +7,20 @@ const API = `${BACKEND_URL}/api`;
 
 function LoginPage({ onLogin }) {
   const navigate = useNavigate();
+  const [authMethod, setAuthMethod] = useState('phone'); // 'phone' or 'email'
+  
+  // Phone OTP states
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
-  const [step, setStep] = useState('phone');
+  const [otpStep, setOtpStep] = useState('phone');
   const [mockOtp, setMockOtp] = useState('');
+  
+  // Email/Password states
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isSignup, setIsSignup] = useState(false);
+  const [name, setName] = useState('');
+  
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -26,7 +36,7 @@ function LoginPage({ onLogin }) {
     try {
       const response = await axios.post(`${API}/auth/request-otp?phone=${phone}`);
       setMockOtp(response.data.otp);
-      setStep('otp');
+      setOtpStep('otp');
     } catch (err) {
       setError(err.response?.data?.detail || 'Failed to send OTP');
     } finally {
@@ -53,119 +63,266 @@ function LoginPage({ onLogin }) {
     }
   };
 
+  const handleEmailAuth = async (e) => {
+    e.preventDefault();
+    
+    if (!email || !password) {
+      setError('Please fill in all fields');
+      return;
+    }
+
+    if (isSignup && !name) {
+      setError('Please enter your name');
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+
+    try {
+      // Note: This endpoint needs to be implemented in backend
+      const endpoint = isSignup ? '/auth/signup' : '/auth/login';
+      const data = isSignup ? { email, password, name } : { email, password };
+      
+      const response = await axios.post(`${API}${endpoint}`, data);
+      onLogin(response.data.token, response.data.user);
+    } catch (err) {
+      setError(err.response?.data?.detail || `Failed to ${isSignup ? 'sign up' : 'login'}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-4">
+    <div className="min-h-screen bg-dark-bg flex items-center justify-center px-4 py-8">
       <div className="max-w-md w-full">
-        {/* Logo */}
-        <div className="text-center mb-12">
-          <button onClick={() => navigate('/landing')} className="inline-flex items-center space-x-2 mb-4">
-            <div className="w-12 h-12 bg-black flex items-center justify-center text-white font-bold">
-              DL
-            </div>
-            <span className="text-2xl font-bold">DeaLiT</span>
-          </button>
-          <p className="text-gray-600 mt-2">Sign in to start bartering</p>
+        {/* Logo & Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-4xl md:text-5xl font-bold text-orange-primary mb-2">
+            DeaLiT
+          </h1>
+          <p className="text-text-secondary text-sm md:text-base">
+            Someone's waste is someone else's treasure
+          </p>
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
-          {step === 'phone' ? (
-            <div data-testid="phone-step">
-              <h2 className="text-2xl font-bold mb-6">Enter Your Phone</h2>
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    data-testid="phone-input"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                    maxLength="10"
-                    placeholder="Enter 10-digit mobile number"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-                  />
-                </div>
+        <div className="bg-dark-card border-2 border-dark-border rounded-2xl p-6 md:p-8 shadow-xl">
+          <h2 className="text-2xl md:text-3xl font-bold text-text-primary mb-6 text-center">
+            {isSignup && authMethod === 'email' ? 'Create Account' : 'Welcome Back'}
+          </h2>
 
-                {error && (
-                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm" data-testid="error-message">
-                    {error}
+          {/* Auth Method Toggle */}
+          <div className="flex space-x-2 mb-6 bg-dark-bg border-2 border-dark-border rounded-full p-1">
+            <button
+              onClick={() => {
+                setAuthMethod('phone');
+                setError('');
+              }}
+              className={`flex-1 px-4 py-2.5 rounded-full font-semibold transition text-sm md:text-base ${
+                authMethod === 'phone'
+                  ? 'bg-orange-primary text-white shadow-md'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+              data-testid="phone-auth-tab"
+            >
+              Phone OTP
+            </button>
+            <button
+              onClick={() => {
+                setAuthMethod('email');
+                setError('');
+                setOtpStep('phone');
+              }}
+              className={`flex-1 px-4 py-2.5 rounded-full font-semibold transition text-sm md:text-base ${
+                authMethod === 'email'
+                  ? 'bg-orange-primary text-white shadow-md'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+              data-testid="email-auth-tab"
+            >
+              Email / Password
+            </button>
+          </div>
+
+          {/* Phone OTP Form */}
+          {authMethod === 'phone' && (
+            <>
+              {otpStep === 'phone' ? (
+                <div data-testid="phone-step">
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-text-primary mb-2">
+                        Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        data-testid="phone-input"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
+                        maxLength="10"
+                        placeholder="Enter 10-digit mobile number"
+                        className="w-full px-4 py-3 bg-dark-bg border-2 border-dark-border text-text-primary rounded-xl focus:ring-2 focus:ring-orange-primary focus:border-orange-primary outline-none"
+                      />
+                    </div>
+
+                    {error && (
+                      <div className="bg-red-500/20 border-2 border-red-500 text-red-400 px-4 py-3 rounded-xl text-sm" data-testid="error-message">
+                        {error}
+                      </div>
+                    )}
+
+                    <button
+                      onClick={requestOtp}
+                      disabled={loading}
+                      data-testid="request-otp-button"
+                      className="w-full bg-orange-primary text-white py-3 rounded-xl font-semibold hover:bg-orange-hover transition disabled:opacity-50 shadow-lg"
+                    >
+                      {loading ? 'Sending...' : 'Send OTP'}
+                    </button>
                   </div>
-                )}
+                </div>
+              ) : (
+                <div data-testid="otp-step">
+                  {mockOtp && (
+                    <div className="bg-yellow-500/20 border-2 border-yellow-500 text-yellow-400 px-4 py-3 rounded-xl mb-4 text-sm" data-testid="mock-otp-display">
+                      <strong>Test OTP:</strong> {mockOtp}
+                    </div>
+                  )}
 
-                <button
-                  onClick={requestOtp}
-                  disabled={loading}
-                  data-testid="request-otp-button"
-                  className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? 'Sending...' : 'Send OTP'}
-                </button>
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-text-primary mb-2">
+                        6-Digit OTP
+                      </label>
+                      <input
+                        type="text"
+                        data-testid="otp-input"
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
+                        maxLength="6"
+                        placeholder="Enter OTP"
+                        className="w-full px-4 py-3 bg-dark-bg border-2 border-dark-border text-text-primary rounded-xl focus:ring-2 focus:ring-orange-primary focus:border-orange-primary outline-none text-center text-2xl tracking-widest"
+                      />
+                    </div>
 
-                <button
-                  onClick={() => navigate('/landing')}
-                  className="w-full text-gray-600 py-2 text-sm hover:text-black"
-                >
-                  ← Back to Home
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div data-testid="otp-step">
-              <h2 className="text-2xl font-bold mb-6">Verify OTP</h2>
-              
-              {mockOtp && (
-                <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded-xl mb-4 text-sm" data-testid="mock-otp-display">
-                  <strong>Test OTP:</strong> {mockOtp}
+                    {error && (
+                      <div className="bg-red-500/20 border-2 border-red-500 text-red-400 px-4 py-3 rounded-xl text-sm" data-testid="error-message">
+                        {error}
+                      </div>
+                    )}
+
+                    <button
+                      onClick={verifyOtp}
+                      disabled={loading}
+                      data-testid="verify-otp-button"
+                      className="w-full bg-orange-primary text-white py-3 rounded-xl font-semibold hover:bg-orange-hover transition disabled:opacity-50 shadow-lg"
+                    >
+                      {loading ? 'Verifying...' : 'Verify & Login'}
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setOtpStep('phone');
+                        setOtp('');
+                        setError('');
+                      }}
+                      className="w-full text-orange-primary py-2 text-sm hover:text-orange-light transition"
+                      data-testid="back-button"
+                    >
+                      ← Change Phone Number
+                    </button>
+                  </div>
                 </div>
               )}
+            </>
+          )}
 
+          {/* Email/Password Form */}
+          {authMethod === 'email' && (
+            <form onSubmit={handleEmailAuth}>
               <div className="space-y-4">
+                {isSignup && (
+                  <div>
+                    <label className="block text-sm font-medium text-text-primary mb-2">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      data-testid="name-input"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Enter your name"
+                      className="w-full px-4 py-3 bg-dark-bg border-2 border-dark-border text-text-primary rounded-xl focus:ring-2 focus:ring-orange-primary focus:border-orange-primary outline-none"
+                      required={isSignup}
+                    />
+                  </div>
+                )}
+
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    6-Digit OTP
+                  <label className="block text-sm font-medium text-text-primary mb-2">
+                    Email Address
                   </label>
                   <input
-                    type="text"
-                    data-testid="otp-input"
-                    value={otp}
-                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                    maxLength="6"
-                    placeholder="Enter OTP"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-center text-2xl tracking-widest"
+                    type="email"
+                    data-testid="email-input"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    className="w-full px-4 py-3 bg-dark-bg border-2 border-dark-border text-text-primary rounded-xl focus:ring-2 focus:ring-orange-primary focus:border-orange-primary outline-none"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-text-primary mb-2">
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    data-testid="password-input"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    className="w-full px-4 py-3 bg-dark-bg border-2 border-dark-border text-text-primary rounded-xl focus:ring-2 focus:ring-orange-primary focus:border-orange-primary outline-none"
+                    required
                   />
                 </div>
 
                 {error && (
-                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm" data-testid="error-message">
+                  <div className="bg-red-500/20 border-2 border-red-500 text-red-400 px-4 py-3 rounded-xl text-sm" data-testid="error-message">
                     {error}
                   </div>
                 )}
 
                 <button
-                  onClick={verifyOtp}
+                  type="submit"
                   disabled={loading}
-                  data-testid="verify-otp-button"
-                  className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+                  data-testid="email-submit-button"
+                  className="w-full bg-orange-primary text-white py-3 rounded-xl font-semibold hover:bg-orange-hover transition disabled:opacity-50 shadow-lg"
                 >
-                  {loading ? 'Verifying...' : 'Verify & Login'}
+                  {loading ? 'Processing...' : isSignup ? 'Create Account' : 'Login'}
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => {
-                    setStep('phone');
-                    setOtp('');
+                    setIsSignup(!isSignup);
                     setError('');
                   }}
-                  className="w-full text-gray-600 py-2 text-sm hover:text-black"
-                  data-testid="back-button"
+                  className="w-full text-orange-primary py-2 text-sm hover:text-orange-light transition"
+                  data-testid="toggle-signup-button"
                 >
-                  ← Change Phone Number
+                  {isSignup ? 'Already have an account? Login' : "Don't have an account? Sign Up"}
                 </button>
               </div>
-            </div>
+            </form>
           )}
         </div>
+
+        {/* Footer Note */}
+        <p className="text-center text-text-muted text-xs md:text-sm mt-6">
+          By continuing, you agree to DeaLiT's Terms & Privacy Policy
+        </p>
       </div>
     </div>
   );
