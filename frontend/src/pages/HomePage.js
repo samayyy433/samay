@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import Navigation from '../components/Navigation';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -11,7 +10,15 @@ function HomePage({ user, onLogout }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [conditionFilter, setConditionFilter] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
+
+  const categories = [
+    { name: 'Electronics', icon: '📱', value: 'electronics' },
+    { name: 'Books', icon: '📚', value: 'books' },
+    { name: 'Furniture', icon: '🪑', value: 'furniture' },
+    { name: 'Fashion', icon: '👕', value: 'fashion' },
+    { name: 'Vehicles', icon: '🚲', value: 'vehicles' }
+  ];
 
   useEffect(() => {
     fetchItems();
@@ -22,10 +29,9 @@ function HomePage({ user, onLogout }) {
     try {
       const params = new URLSearchParams();
       if (searchQuery) params.append('search', searchQuery);
-      if (conditionFilter) params.append('condition', conditionFilter);
+      if (selectedCategory) params.append('category', selectedCategory);
 
       const response = await axios.get(`${API}/items?${params}`);
-      // Shuffle items for random display
       const shuffled = response.data.sort(() => Math.random() - 0.5);
       setItems(shuffled);
     } catch (error) {
@@ -39,65 +45,111 @@ function HomePage({ user, onLogout }) {
     fetchItems();
   };
 
+  const handleCategoryClick = (category) => {
+    setSelectedCategory(category === selectedCategory ? '' : category);
+    setTimeout(fetchItems, 100);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navigation user={user} onLogout={onLogout} />
+      {/* Top Navigation */}
+      <nav className="bg-blue-600 text-white shadow-md">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-center justify-between h-16">
+            <div className="text-2xl font-bold">DeaLiT</div>
+            <div className="flex items-center space-x-6">
+              <button onClick={() => navigate('/')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-home">
+                <span>🏠</span>
+                <span className="font-medium">Home</span>
+              </button>
+              <button onClick={() => navigate('/my-items')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-my-listings">
+                <span>📋</span>
+                <span className="font-medium">My Listings</span>
+              </button>
+              <button onClick={() => navigate('/barters')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-messages">
+                <span>💬</span>
+                <span className="font-medium">Messages</span>
+              </button>
+              <button onClick={() => navigate('/barters')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-my-swaps">
+                <span>🔄</span>
+                <span className="font-medium">My Swaps</span>
+              </button>
+              <button onClick={() => navigate('/profile')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-profile">
+                <span>👤</span>
+                <span className="font-medium">Profile</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
-        {/* Search Section */}
+        {/* Search Bar */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-6">Find Your Treasure</h1>
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-            {/* Search Bar */}
-            <div className="mb-4">
-              <div className="flex space-x-3">
+          <div className="max-w-2xl mx-auto">
+            <div className="flex space-x-3">
+              <div className="flex-1 relative">
+                <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">🔍</span>
                 <input
                   type="text"
-                  placeholder="Search for items you want to exchange..."
+                  placeholder="Search items like phone, books, furniture..."
                   data-testid="search-input"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-                  className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                 />
-                <button
-                  onClick={handleSearch}
-                  data-testid="search-button"
-                  className="bg-blue-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
-                >
-                  Search
-                </button>
               </div>
-            </div>
-
-            {/* Condition Filter Only */}
-            <div>
-              <select
-                value={conditionFilter}
-                onChange={(e) => setConditionFilter(e.target.value)}
-                className="w-full md:w-64 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
-                data-testid="condition-filter"
+              <button
+                onClick={handleSearch}
+                data-testid="search-button"
+                className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition"
               >
-                <option value="">All Conditions</option>
-                <option value="new">New</option>
-                <option value="like_new">Like New</option>
-                <option value="good">Good</option>
-                <option value="fair">Fair</option>
-                <option value="poor">Poor</option>
-              </select>
+                Search
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Items Grid */}
-        <div>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold">Available Items</h2>
-            <p className="text-gray-600">
-              {loading ? 'Loading...' : `${items.length} items`}
-            </p>
-          </div>
+        {/* Tagline */}
+        <div className="text-center mb-8">
+          <h1 className="text-4xl md:text-5xl font-bold text-blue-600 mb-6">
+            Someone's waste is someone else's treasure
+          </h1>
+          <button
+            onClick={() => navigate('/create-item')}
+            data-testid="list-item-button"
+            className="bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-700 transition inline-flex items-center space-x-2"
+          >
+            <span>+</span>
+            <span>List Your Item</span>
+          </button>
+        </div>
 
+        {/* Browse Categories */}
+        <div className="mb-12">
+          <h2 className="text-3xl font-bold text-center text-blue-600 mb-8">Browse Categories</h2>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+            {categories.map((cat) => (
+              <button
+                key={cat.value}
+                onClick={() => handleCategoryClick(cat.value)}
+                className={`bg-white border-2 rounded-2xl p-6 hover:shadow-lg transition text-center ${
+                  selectedCategory === cat.value ? 'border-blue-600 bg-blue-50' : 'border-gray-200'
+                }`}
+                data-testid={`category-${cat.value}`}
+              >
+                <div className="text-5xl mb-3">{cat.icon}</div>
+                <div className="font-bold text-lg text-blue-600">{cat.name}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Items Near You */}
+        <div>
+          <h2 className="text-3xl font-bold text-center text-blue-600 mb-8">Items Near You</h2>
+          
           {loading ? (
             <div className="text-center py-20">
               <div className="inline-flex space-x-2">
@@ -108,33 +160,35 @@ function HomePage({ user, onLogout }) {
             </div>
           ) : items.length === 0 ? (
             <div className="text-center py-20 bg-white border border-gray-200 rounded-2xl">
-              <p className="text-gray-500 text-lg">No items found. Try adjusting your search.</p>
+              <p className="text-gray-500 text-lg">No items found. Try adjusting your search or category.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6" data-testid="items-grid">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-testid="items-grid">
               {items.map((item) => (
                 <div
                   key={item.id}
-                  onClick={() => navigate(`/item/${item.id}`)}
-                  className="bg-white border border-gray-200 rounded-2xl overflow-hidden cursor-pointer hover:shadow-lg transition group"
+                  className="bg-white border-2 border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition"
                   data-testid={`item-card-${item.id}`}
                 >
-                  <div className="aspect-square overflow-hidden bg-gray-100">
+                  <div className="aspect-square overflow-hidden bg-gray-100 cursor-pointer" onClick={() => navigate(`/item/${item.id}`)}>
                     <img
                       src={item.images[0]}
                       alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      className="w-full h-full object-cover hover:scale-105 transition duration-300"
                     />
                   </div>
                   <div className="p-4">
-                    <h3 className="font-semibold text-lg mb-2 line-clamp-2">{item.title}</h3>
-                    <p className="text-gray-600 text-sm mb-3 line-clamp-2">{item.description}</p>
-                    <div className="flex items-center justify-between text-sm text-gray-600">
-                      <span className="bg-gray-100 px-2 py-1 rounded-lg text-xs capitalize">
-                        {item.condition.replace('_', ' ')}
-                      </span>
-                      <span>📍 {item.user_city || 'India'}</span>
-                    </div>
+                    <h3 className="font-bold text-lg mb-1 line-clamp-1">{item.title}</h3>
+                    <p className="text-sm text-gray-600 mb-1">
+                      {item.user_city || 'India'} - <span className="capitalize">{item.condition.replace('_', ' ')}</span>
+                    </p>
+                    <button
+                      onClick={() => navigate(`/item/${item.id}`)}
+                      data-testid={`propose-swap-${item.id}`}
+                      className="w-full mt-3 bg-blue-600 text-white py-2.5 rounded-full font-bold hover:bg-blue-700 transition"
+                    >
+                      Propose Swap
+                    </button>
                   </div>
                 </div>
               ))}
@@ -142,118 +196,46 @@ function HomePage({ user, onLogout }) {
           )}
         </div>
 
-        {/* About Us Section */}
-        <div className="mt-20 py-16 border-t border-gray-200">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">About DeaLiT</h2>
-            <p className="text-xl text-gray-600 italic">"Someone's Waste Is Someone Else's Treasure"</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
-            <div>
-              <h3 className="text-2xl font-bold mb-4">What is DeaLiT?</h3>
-              <p className="text-gray-700 leading-relaxed mb-4">
-                DeaLiT is a revolutionary barter platform that transforms the way people exchange goods. Instead of money, users trade items directly with each other, making it easy to find what you need while giving away what you don't.
-              </p>
-              <p className="text-gray-700 leading-relaxed">
-                Our AI-powered system ensures fair exchanges by estimating item values, and our verification process guarantees safe, trustworthy transactions between users.
-              </p>
+        {/* How It Works */}
+        <div className="mt-20 py-16 border-t-2 border-gray-200">
+          <h2 className="text-4xl font-bold text-center text-blue-600 mb-12">How It Works</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div className="text-center">
+              <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-5xl">📷</span>
+              </div>
+              <h3 className="text-2xl font-bold text-blue-600 mb-3">1. List Your Item</h3>
+              <p className="text-gray-600">Add your item to the app.</p>
             </div>
 
-            <div>
-              <h3 className="text-2xl font-bold mb-4">Why Choose DeaLiT?</h3>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start">
-                  <span className="text-blue-600 font-bold mr-3">✓</span>
-                  <span><strong>No Money Needed:</strong> Pure barter system - exchange items directly</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-blue-600 font-bold mr-3">✓</span>
-                  <span><strong>AI Value Matching:</strong> Smart technology suggests fair exchanges</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-blue-600 font-bold mr-3">✓</span>
-                  <span><strong>Verified Users:</strong> Aadhaar verification for safe transactions</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-blue-600 font-bold mr-3">✓</span>
-                  <span><strong>Built-in Chat:</strong> Communicate directly with other users</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-blue-600 font-bold mr-3">✓</span>
-                  <span><strong>Eco-Friendly:</strong> Reduce waste by giving items a second life</span>
-                </li>
-              </ul>
+            <div className="text-center">
+              <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-5xl">🔄</span>
+              </div>
+              <h3 className="text-2xl font-bold text-blue-600 mb-3">2. Propose a Swap</h3>
+              <p className="text-gray-600">Find and offer an exchange.</p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-5xl">🤝</span>
+              </div>
+              <h3 className="text-2xl font-bold text-blue-600 mb-3">3. Exchange & Enjoy</h3>
+              <p className="text-gray-600">Meet up and swap your items.</p>
             </div>
           </div>
+        </div>
 
-          {/* How It Works */}
-          <div>
-            <h3 className="text-3xl font-bold text-center mb-10">How Bartering Works on DeaLiT</h3>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  1
-                </div>
-                <h4 className="font-bold text-lg mb-2">List Your Item</h4>
-                <p className="text-gray-600 text-sm">
-                  Upload 6+ photos of items you want to exchange. Add title, description, and condition.
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  2
-                </div>
-                <h4 className="font-bold text-lg mb-2">Browse & Find</h4>
-                <p className="text-gray-600 text-sm">
-                  Search for items you want. Click on any item to see details and photos.
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  3
-                </div>
-                <h4 className="font-bold text-lg mb-2">Request Barter</h4>
-                <p className="text-gray-600 text-sm">
-                  Click "Barter" button and upload what you're offering in exchange. Owner reviews your offer.
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                  4
-                </div>
-                <h4 className="font-bold text-lg mb-2">Chat & Exchange</h4>
-                <p className="text-gray-600 text-sm">
-                  Once accepted, chat to finalize details. Complete Aadhaar verification and make the exchange!
-                </p>
-              </div>
-            </div>
+        {/* Footer Links */}
+        <div className="mt-12 pt-8 border-t border-gray-300 text-center">
+          <div className="flex justify-center space-x-8 text-gray-600 text-sm">
+            <button className="hover:text-blue-600">About</button>
+            <button className="hover:text-blue-600">Safety Tips</button>
+            <button onClick={() => navigate('/support')} className="hover:text-blue-600">Contact Us</button>
+            <button className="hover:text-blue-600">Privacy Policy</button>
+            <button className="hover:text-blue-600">Terms & Conditions</button>
           </div>
-
-          {/* Safety & Trust */}
-          <div className="mt-16 bg-blue-50 border border-blue-200 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-center mb-6">Safety & Trust</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-              <div>
-                <div className="text-4xl mb-3">🔒</div>
-                <h4 className="font-bold mb-2">Secure Platform</h4>
-                <p className="text-gray-700 text-sm">Your data is protected with industry-standard encryption</p>
-              </div>
-              <div>
-                <div className="text-4xl mb-3">✅</div>
-                <h4 className="font-bold mb-2">Verified Users</h4>
-                <p className="text-gray-700 text-sm">Aadhaar verification ensures genuine user identity</p>
-              </div>
-              <div>
-                <div className="text-4xl mb-3">💬</div>
-                <h4 className="font-bold mb-2">24/7 Support</h4>
-                <p className="text-gray-700 text-sm">AI-powered support bot available anytime you need help</p>
-              </div>
-            </div>
-          </div>
+          <p className="text-gray-500 text-sm mt-4">© 2026 DeaLiT. All rights reserved.</p>
         </div>
       </div>
     </div>
