@@ -123,7 +123,7 @@ function HomePage({ user, onLogout }) {
               <button
                 onClick={handleSearch}
                 data-testid="search-button"
-                className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition"
+                className="bg-gradient-to-r from-silver-400 to-silver-500 text-white px-8 py-3 rounded-full font-semibold hover:from-silver-500 hover:to-silver-600 transition shadow-md"
               >
                 Search
               </button>
