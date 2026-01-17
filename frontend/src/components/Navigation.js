@@ -17,51 +17,45 @@ function Navigation({ user, onLogout }) {
           <div className="flex items-center space-x-6">
             <button 
               onClick={() => navigate('/')} 
-              className="flex items-center space-x-2 hover:text-blue-100 transition" 
+              className="hover:text-blue-100 transition font-medium" 
               data-testid="nav-home"
             >
-              <span>🏠</span>
-              <span className="font-medium">Home</span>
+              Home
             </button>
             <button 
               onClick={() => navigate('/my-items')} 
-              className="flex items-center space-x-2 hover:text-blue-100 transition" 
+              className="hover:text-blue-100 transition font-medium" 
               data-testid="nav-my-listings"
             >
-              <span>📋</span>
-              <span className="font-medium">My Listings</span>
+              My Listings
             </button>
             <button 
               onClick={() => navigate('/barters')} 
-              className="flex items-center space-x-2 hover:text-blue-100 transition" 
+              className="hover:text-blue-100 transition font-medium" 
               data-testid="nav-messages"
             >
-              <span>💬</span>
-              <span className="font-medium">Messages</span>
+              Messages
             </button>
             <button 
               onClick={() => navigate('/barters')} 
-              className="flex items-center space-x-2 hover:text-blue-100 transition" 
+              className="hover:text-blue-100 transition font-medium" 
               data-testid="nav-my-swaps"
             >
-              <span>🔄</span>
-              <span className="font-medium">My Swaps</span>
+              My Swaps
             </button>
             <button 
               onClick={() => navigate('/support')} 
-              className="flex items-center space-x-2 hover:text-blue-100 transition" 
+              className="hover:text-blue-100 transition font-medium" 
               data-testid="nav-support"
             >
-              <span>🤖</span>
-              <span className="font-medium">Support</span>
+              Support
             </button>
             <button 
               onClick={() => navigate('/profile')} 
-              className="flex items-center space-x-2 hover:text-blue-100 transition" 
+              className="hover:text-blue-100 transition font-medium" 
               data-testid="nav-profile"
             >
-              <span>👤</span>
-              <span className="font-medium">Profile</span>
+              Profile
             </button>
             <button
               onClick={onLogout}

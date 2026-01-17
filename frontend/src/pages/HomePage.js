@@ -13,11 +13,11 @@ function HomePage({ user, onLogout }) {
   const [selectedCategory, setSelectedCategory] = useState('');
 
   const categories = [
-    { name: 'Electronics', icon: '📱', value: 'electronics' },
-    { name: 'Books', icon: '📚', value: 'books' },
-    { name: 'Furniture', icon: '🪑', value: 'furniture' },
-    { name: 'Fashion', icon: '👕', value: 'fashion' },
-    { name: 'Vehicles', icon: '🚲', value: 'vehicles' }
+    { name: 'Electronics', value: 'electronics' },
+    { name: 'Books', value: 'books' },
+    { name: 'Furniture', value: 'furniture' },
+    { name: 'Fashion', value: 'fashion' },
+    { name: 'Vehicles', value: 'vehicles' }
   ];
 
   useEffect(() => {
@@ -58,25 +58,26 @@ function HomePage({ user, onLogout }) {
           <div className="flex items-center justify-between h-16">
             <div className="text-2xl font-bold">DeaLiT</div>
             <div className="flex items-center space-x-6">
-              <button onClick={() => navigate('/')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-home">
-                <span>🏠</span>
-                <span className="font-medium">Home</span>
+              <button onClick={() => navigate('/')} className="hover:text-blue-100 transition font-medium" data-testid="nav-home">
+                Home
               </button>
-              <button onClick={() => navigate('/my-items')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-my-listings">
-                <span>📋</span>
-                <span className="font-medium">My Listings</span>
+              <button onClick={() => navigate('/my-items')} className="hover:text-blue-100 transition font-medium" data-testid="nav-my-listings">
+                My Listings
               </button>
-              <button onClick={() => navigate('/barters')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-messages">
-                <span>💬</span>
-                <span className="font-medium">Messages</span>
+              <button onClick={() => navigate('/barters')} className="hover:text-blue-100 transition font-medium" data-testid="nav-messages">
+                Messages
               </button>
-              <button onClick={() => navigate('/barters')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-my-swaps">
-                <span>🔄</span>
-                <span className="font-medium">My Swaps</span>
+              <button onClick={() => navigate('/barters')} className="hover:text-blue-100 transition font-medium" data-testid="nav-my-swaps">
+                My Swaps
               </button>
-              <button onClick={() => navigate('/profile')} className="flex items-center space-x-2 hover:text-blue-100 transition" data-testid="nav-profile">
-                <span>👤</span>
-                <span className="font-medium">Profile</span>
+              <button onClick={() => navigate('/support')} className="hover:text-blue-100 transition font-medium" data-testid="nav-support">
+                Support
+              </button>
+              <button onClick={() => navigate('/profile')} className="hover:text-blue-100 transition font-medium" data-testid="nav-profile">
+                Profile
+              </button>
+              <button onClick={onLogout} className="ml-4 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full font-medium transition" data-testid="logout-button">
+                Logout
               </button>
             </div>
           </div>
@@ -89,7 +90,6 @@ function HomePage({ user, onLogout }) {
           <div className="max-w-2xl mx-auto">
             <div className="flex space-x-3">
               <div className="flex-1 relative">
-                <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">🔍</span>
                 <input
                   type="text"
                   placeholder="Search items like phone, books, furniture..."
@@ -97,7 +97,7 @@ function HomePage({ user, onLogout }) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full px-6 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                 />
               </div>
               <button
@@ -119,10 +119,9 @@ function HomePage({ user, onLogout }) {
           <button
             onClick={() => navigate('/create-item')}
             data-testid="list-item-button"
-            className="bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-700 transition inline-flex items-center space-x-2"
+            className="bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-700 transition"
           >
-            <span>+</span>
-            <span>List Your Item</span>
+            + List Your Item
           </button>
         </div>
 
@@ -134,13 +133,12 @@ function HomePage({ user, onLogout }) {
               <button
                 key={cat.value}
                 onClick={() => handleCategoryClick(cat.value)}
-                className={`bg-white border-2 rounded-2xl p-6 hover:shadow-lg transition text-center ${
+                className={`bg-white border-2 rounded-2xl p-8 hover:shadow-lg transition text-center ${
                   selectedCategory === cat.value ? 'border-blue-600 bg-blue-50' : 'border-gray-200'
                 }`}
                 data-testid={`category-${cat.value}`}
               >
-                <div className="text-5xl mb-3">{cat.icon}</div>
-                <div className="font-bold text-lg text-blue-600">{cat.name}</div>
+                <div className="font-bold text-xl text-blue-600">{cat.name}</div>
               </button>
             ))}
           </div>
@@ -201,26 +199,26 @@ function HomePage({ user, onLogout }) {
           <h2 className="text-4xl font-bold text-center text-blue-600 mb-12">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             <div className="text-center">
-              <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-5xl">📷</span>
+              <div className="w-24 h-24 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold">
+                1
               </div>
-              <h3 className="text-2xl font-bold text-blue-600 mb-3">1. List Your Item</h3>
+              <h3 className="text-2xl font-bold text-blue-600 mb-3">List Your Item</h3>
               <p className="text-gray-600">Add your item to the app.</p>
             </div>
 
             <div className="text-center">
-              <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-5xl">🔄</span>
+              <div className="w-24 h-24 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold">
+                2
               </div>
-              <h3 className="text-2xl font-bold text-blue-600 mb-3">2. Propose a Swap</h3>
+              <h3 className="text-2xl font-bold text-blue-600 mb-3">Propose a Swap</h3>
               <p className="text-gray-600">Find and offer an exchange.</p>
             </div>
 
             <div className="text-center">
-              <div className="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-5xl">🤝</span>
+              <div className="w-24 h-24 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold">
+                3
               </div>
-              <h3 className="text-2xl font-bold text-blue-600 mb-3">3. Exchange & Enjoy</h3>
+              <h3 className="text-2xl font-bold text-blue-600 mb-3">Exchange & Enjoy</h3>
               <p className="text-gray-600">Meet up and swap your items.</p>
             </div>
           </div>
