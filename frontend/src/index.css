@@ -16,6 +16,8 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #121212;
+  color: #F5F5F5;
 }
 
 .line-clamp-1 {
@@ -32,7 +34,6 @@ body {
   overflow: hidden;
 }
 
-/* Smooth scroll */
 html {
   scroll-behavior: smooth;
 }
