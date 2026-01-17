@@ -4,67 +4,72 @@ function Navigation({ user, onLogout }) {
   const navigate = useNavigate();
 
   return (
-    <nav className="bg-white shadow-lg">
-      <div className="max-w-7xl mx-auto px-4">
+    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-8">
             <button
               onClick={() => navigate('/')}
-              className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600"
+              className="flex items-center space-x-2"
               data-testid="logo-button"
             >
-              DeaLiT
+              <div className="w-8 h-8 bg-black flex items-center justify-center text-white font-bold text-xs">
+                DL
+              </div>
+              <span className="text-xl font-bold">DeaLiT</span>
             </button>
-            <div className="hidden md:flex space-x-4">
+            <div className="hidden md:flex space-x-1">
               <button
                 onClick={() => navigate('/')}
-                className="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition"
+                className="text-gray-700 hover:text-black px-4 py-2 rounded-lg font-medium transition hover:bg-gray-50"
                 data-testid="nav-browse"
               >
                 Browse
               </button>
               <button
                 onClick={() => navigate('/my-items')}
-                className="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition"
+                className="text-gray-700 hover:text-black px-4 py-2 rounded-lg font-medium transition hover:bg-gray-50"
                 data-testid="nav-my-items"
               >
                 My Items
               </button>
               <button
                 onClick={() => navigate('/barters')}
-                className="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition"
+                className="text-gray-700 hover:text-black px-4 py-2 rounded-lg font-medium transition hover:bg-gray-50"
                 data-testid="nav-barters"
               >
                 Barters
               </button>
-              <button
-                onClick={() => navigate('/support')}
-                className="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition"
-                data-testid="nav-support"
-              >
-                Support
-              </button>
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-3">
+            <button
+              onClick={() => navigate('/support')}
+              className="text-gray-700 hover:text-black px-4 py-2 rounded-lg font-medium transition hover:bg-gray-50 hidden md:block"
+              data-testid="nav-support"
+            >
+              Support
+            </button>
             <button
               onClick={() => navigate('/create-item')}
-              className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-2 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition"
+              className="bg-blue-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-blue-700 transition"
               data-testid="create-item-button"
             >
               + List Item
             </button>
             <button
               onClick={() => navigate('/profile')}
-              className="text-gray-700 hover:text-purple-600"
+              className="flex items-center space-x-2 text-gray-700 hover:text-black px-3 py-2 rounded-lg transition hover:bg-gray-50"
               data-testid="profile-button"
             >
-              👤 {user.name}
+              <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-semibold text-sm">
+                {user.name.charAt(0).toUpperCase()}
+              </div>
             </button>
             <button
               onClick={onLogout}
-              className="text-red-600 hover:text-red-700 text-sm"
+              className="text-gray-600 hover:text-red-600 text-sm px-3 py-2 rounded-lg transition"
               data-testid="logout-button"
             >
               Logout
