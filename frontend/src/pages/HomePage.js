@@ -133,13 +133,13 @@ function HomePage({ user, onLogout }) {
 
         {/* Tagline */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-blue-600 mb-6">
+          <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700 mb-6">
             Someone's waste is someone else's treasure
           </h1>
           <button
             onClick={() => navigate('/create-item')}
             data-testid="list-item-button"
-            className="bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-700 transition"
+            className="bg-gradient-to-r from-silver-400 to-silver-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:from-silver-500 hover:to-silver-600 transition shadow-lg"
           >
             + List Your Item
           </button>
@@ -147,14 +147,14 @@ function HomePage({ user, onLogout }) {
 
         {/* Browse Categories */}
         <div className="mb-12">
-          <h2 className="text-3xl font-bold text-center text-blue-600 mb-8">Browse Categories</h2>
+          <h2 className="text-3xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700 mb-8">Browse Categories</h2>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
             {categories.map((cat) => (
               <button
                 key={cat.value}
                 onClick={() => handleCategoryClick(cat.value)}
                 className={`bg-white border-2 rounded-2xl overflow-hidden hover:shadow-lg transition ${
-                  selectedCategory === cat.value ? 'border-blue-600' : 'border-gray-200'
+                  selectedCategory === cat.value ? 'border-silver-500 ring-2 ring-silver-300' : 'border-gray-200'
                 }`}
                 data-testid={`category-${cat.value}`}
               >
@@ -166,7 +166,7 @@ function HomePage({ user, onLogout }) {
                   />
                 </div>
                 <div className="p-4">
-                  <div className="font-bold text-lg text-blue-600">{cat.name}</div>
+                  <div className="font-bold text-lg text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700">{cat.name}</div>
                 </div>
               </button>
             ))}
