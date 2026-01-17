@@ -18,7 +18,7 @@ function ChatPage({ user, onLogout }) {
   useEffect(() => {
     fetchBarterDetails();
     fetchMessages();
-    const interval = setInterval(fetchMessages, 3000); // Poll every 3 seconds
+    const interval = setInterval(fetchMessages, 3000);
     return () => clearInterval(interval);
   }, [barterId]);
 
@@ -70,8 +70,12 @@ function ChatPage({ user, onLogout }) {
     return (
       <div className="min-h-screen bg-gray-50">
         <Navigation user={user} onLogout={onLogout} />
-        <div className="flex items-center justify-center py-12">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+        <div className="flex items-center justify-center py-20">
+          <div className="inline-flex space-x-2">
+            <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce"></div>
+            <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+            <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+          </div>
         </div>
       </div>
     );
@@ -83,29 +87,30 @@ function ChatPage({ user, onLogout }) {
     <div className="min-h-screen bg-gray-50">
       <Navigation user={user} onLogout={onLogout} />
 
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-6 py-8">
         <button
           onClick={() => navigate('/barters')}
-          className="text-purple-600 hover:text-purple-700 mb-4"
+          className="text-gray-600 hover:text-black mb-6"
           data-testid="back-button"
         >
           ← Back to Barters
         </button>
 
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
+        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
           {/* Header */}
-          <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-4">
-            <h2 className="text-xl font-semibold" data-testid="chat-header">Chat with {otherUser}</h2>
-            <p className="text-sm opacity-90">
-              Barter: {barter.offered_item_title} ⇄ {barter.requested_item_title}
+          <div className="bg-blue-600 text-white p-6">
+            <h2 className="text-2xl font-bold" data-testid="chat-header">Chat with {otherUser}</h2>
+            <p className="text-blue-100 text-sm mt-1">
+              {barter.offered_item_title} ⇄ {barter.requested_item_title}
             </p>
           </div>
 
           {/* Messages */}
-          <div className="h-96 overflow-y-auto p-4 bg-gray-50" data-testid="messages-container">
+          <div className="h-[500px] overflow-y-auto p-6 bg-gray-50" data-testid="messages-container">
             {messages.length === 0 ? (
-              <div className="text-center text-gray-500 py-8">
-                No messages yet. Start the conversation!
+              <div className="text-center text-gray-500 py-20">
+                <div className="text-5xl mb-3">💬</div>
+                <p>No messages yet. Start the conversation!</p>
               </div>
             ) : (
               messages.map((msg) => (
@@ -115,13 +120,13 @@ function ChatPage({ user, onLogout }) {
                   data-testid={`message-${msg.id}`}
                 >
                   <div
-                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                    className={`max-w-sm px-4 py-3 rounded-2xl ${
                       msg.sender_id === user.id
-                        ? 'bg-purple-600 text-white'
-                        : 'bg-white text-gray-800 border border-gray-200'
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white border border-gray-200 text-gray-800'
                     }`}
                   >
-                    <p className="text-sm font-semibold mb-1">{msg.sender_name}</p>
+                    <p className="text-xs font-semibold mb-1 opacity-75">{msg.sender_name}</p>
                     <p>{msg.message}</p>
                     <p className="text-xs opacity-75 mt-1">
                       {new Date(msg.timestamp).toLocaleTimeString()}
@@ -134,20 +139,20 @@ function ChatPage({ user, onLogout }) {
           </div>
 
           {/* Input */}
-          <form onSubmit={sendMessage} className="p-4 bg-white border-t">
-            <div className="flex space-x-2">
+          <form onSubmit={sendMessage} className="p-4 bg-white border-t border-gray-200">
+            <div className="flex space-x-3">
               <input
                 type="text"
                 data-testid="message-input"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Type your message..."
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
               />
               <button
                 type="submit"
                 data-testid="send-button"
-                className="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition"
+                className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition font-semibold"
               >
                 Send
               </button>
@@ -155,10 +160,14 @@ function ChatPage({ user, onLogout }) {
           </form>
         </div>
 
-        {/* Aadhaar Verification Notice */}
-        <div className="mt-6 bg-blue-50 border border-blue-200 text-blue-700 p-4 rounded-lg">
-          <strong>Before completing the deal:</strong> Both parties need to upload their Aadhaar card for verification. 
-          Go to <button onClick={() => navigate('/profile')} className="underline font-semibold">Profile</button> to upload.
+        {/* Aadhaar Notice */}
+        <div className="mt-6 bg-blue-50 border border-blue-200 text-blue-700 p-6 rounded-2xl">
+          <strong className="block mb-2">🔒 Before completing the deal:</strong>
+          <p>Both parties need to upload their Aadhaar card for verification. Go to{' '}
+            <button onClick={() => navigate('/profile')} className="underline font-semibold hover:text-blue-800">
+              Profile
+            </button> to upload.
+          </p>
         </div>
       </div>
     </div>
