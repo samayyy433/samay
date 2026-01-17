@@ -153,12 +153,21 @@ function HomePage({ user, onLogout }) {
               <button
                 key={cat.value}
                 onClick={() => handleCategoryClick(cat.value)}
-                className={`bg-white border-2 rounded-2xl p-8 hover:shadow-lg transition text-center ${
-                  selectedCategory === cat.value ? 'border-blue-600 bg-blue-50' : 'border-gray-200'
+                className={`bg-white border-2 rounded-2xl overflow-hidden hover:shadow-lg transition ${
+                  selectedCategory === cat.value ? 'border-blue-600' : 'border-gray-200'
                 }`}
                 data-testid={`category-${cat.value}`}
               >
-                <div className="font-bold text-xl text-blue-600">{cat.name}</div>
+                <div className="aspect-square overflow-hidden">
+                  <img 
+                    src={cat.image} 
+                    alt={cat.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-4">
+                  <div className="font-bold text-lg text-blue-600">{cat.name}</div>
+                </div>
               </button>
             ))}
           </div>
