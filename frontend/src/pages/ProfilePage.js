@@ -65,27 +65,27 @@ function ProfilePage({ user, onLogout, setUser }) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-dark-bg">
       <Navigation user={user} onLogout={onLogout} />
 
       <div className="max-w-3xl mx-auto px-6 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-blue-600">My Profile</h1>
-          <p className="text-gray-600 mt-2">Manage your account information</p>
+          <h1 className="text-4xl font-bold text-orange-primary">My Profile</h1>
+          <p className="text-text-secondary mt-2">Manage your account information</p>
         </div>
 
         {message && (
-          <div className={`mb-6 p-4 rounded-xl border-2 ${message.includes('success') ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`} data-testid="message">
+          <div className={`mb-6 p-4 rounded-xl border-2 ${message.includes('success') ? 'bg-green-500/20 text-green-400 border-green-500' : 'bg-red-500/20 text-red-400 border-red-500'}`} data-testid="message">
             {message}
           </div>
         )}
 
         {/* Profile Info */}
-        <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 mb-6">
-          <h2 className="text-2xl font-bold text-blue-600 mb-6">Profile Information</h2>
+        <div className="bg-dark-card border-2 border-dark-border rounded-2xl p-8 mb-6">
+          <h2 className="text-2xl font-bold text-orange-light mb-6">Profile Information</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-text-primary mb-2">
                 Name
               </label>
               <input
@@ -93,11 +93,11 @@ function ProfilePage({ user, onLogout, setUser }) {
                 data-testid="name-input"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-4 py-3 bg-dark-bg border-2 border-dark-border text-text-primary rounded-xl focus:ring-2 focus:ring-orange-primary focus:border-orange-primary outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-text-primary mb-2">
                 City (Optional)
               </label>
               <input
@@ -105,25 +105,25 @@ function ProfilePage({ user, onLogout, setUser }) {
                 data-testid="city-input"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-4 py-3 bg-dark-bg border-2 border-dark-border text-text-primary rounded-xl focus:ring-2 focus:ring-orange-primary focus:border-orange-primary outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-text-primary mb-2">
                 Phone
               </label>
               <input
                 type="text"
                 value={user.phone}
                 disabled
-                className="w-full px-4 py-3 border border-gray-200 rounded-xl bg-gray-50 text-gray-500"
+                className="w-full px-4 py-3 bg-dark-bg border-2 border-dark-border text-text-muted rounded-xl"
               />
             </div>
             <button
               onClick={updateProfile}
               disabled={loading}
               data-testid="update-profile-button"
-              className="w-full bg-blue-600 text-white py-3 rounded-full font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+              className="w-full bg-orange-primary text-white py-3 rounded-full font-semibold hover:bg-orange-hover transition disabled:opacity-50 shadow-lg"
             >
               {loading ? 'Updating...' : 'Update Profile'}
             </button>
@@ -131,22 +131,22 @@ function ProfilePage({ user, onLogout, setUser }) {
         </div>
 
         {/* Aadhaar Verification */}
-        <div className="bg-white border-2 border-gray-200 rounded-2xl p-8">
-          <h2 className="text-2xl font-bold text-blue-600 mb-6">Aadhaar Verification</h2>
+        <div className="bg-dark-card border-2 border-dark-border rounded-2xl p-8">
+          <h2 className="text-2xl font-bold text-orange-light mb-6">Aadhaar Verification</h2>
           <div className="mb-4">
             <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold border-2 ${
               user.aadhaar_verified
-                ? 'bg-green-100 text-green-700 border-green-200'
-                : 'bg-yellow-100 text-yellow-700 border-yellow-200'
+                ? 'bg-green-500/20 text-green-400 border-green-500'
+                : 'bg-yellow-500/20 text-yellow-400 border-yellow-500'
             }`} data-testid="verification-status">
               {user.aadhaar_verified ? '✓ Verified' : 'Not Verified'}
             </span>
           </div>
-          <p className="text-gray-600 mb-6">
+          <p className="text-text-secondary mb-6">
             Upload your Aadhaar card for verification before completing deals. Admin will verify manually.
           </p>
           <div className="space-y-4">
-            <div className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-blue-500 transition">
+            <div className="border-2 border-dashed border-dark-border rounded-xl p-8 text-center hover:border-orange-primary transition">
               <input
                 type="file"
                 accept="image/*"
@@ -157,11 +157,11 @@ function ProfilePage({ user, onLogout, setUser }) {
               />
               <label htmlFor="aadhaar-upload" className="cursor-pointer">
                 <div className="text-4xl mb-2">🎫</div>
-                <p className="text-gray-600 font-medium">Click to upload Aadhaar</p>
+                <p className="text-text-secondary font-medium">Click to upload Aadhaar</p>
               </label>
             </div>
             {aadhaarImage && (
-              <div className="border-2 border-gray-200 rounded-xl p-4">
+              <div className="border-2 border-dark-border rounded-xl p-4 bg-dark-bg">
                 <img
                   src={aadhaarImage}
                   alt="Aadhaar preview"
@@ -173,7 +173,7 @@ function ProfilePage({ user, onLogout, setUser }) {
               onClick={uploadAadhaar}
               disabled={loading || !aadhaarImage}
               data-testid="upload-aadhaar-button"
-              className="w-full bg-blue-600 text-white py-3 rounded-full font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+              className="w-full bg-orange-primary text-white py-3 rounded-full font-semibold hover:bg-orange-hover transition disabled:opacity-50 shadow-lg"
             >
               {loading ? 'Uploading...' : 'Upload Aadhaar'}
             </button>
