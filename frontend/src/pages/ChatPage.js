@@ -90,13 +90,13 @@ function ChatPage({ user, onLogout }) {
       <div className="max-w-4xl mx-auto px-6 py-8">
         <button
           onClick={() => navigate('/barters')}
-          className="text-gray-600 hover:text-black mb-6"
+          className="text-blue-600 hover:text-blue-700 mb-6 font-medium"
           data-testid="back-button"
         >
-          ← Back to Barters
+          ← Back to My Swaps
         </button>
 
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-white border-2 border-gray-200 rounded-2xl overflow-hidden shadow-sm">
           {/* Header */}
           <div className="bg-blue-600 text-white p-6">
             <h2 className="text-2xl font-bold" data-testid="chat-header">Chat with {otherUser}</h2>
@@ -123,7 +123,7 @@ function ChatPage({ user, onLogout }) {
                     className={`max-w-sm px-4 py-3 rounded-2xl ${
                       msg.sender_id === user.id
                         ? 'bg-blue-600 text-white'
-                        : 'bg-white border border-gray-200 text-gray-800'
+                        : 'bg-white border-2 border-gray-200 text-gray-800'
                     }`}
                   >
                     <p className="text-xs font-semibold mb-1 opacity-75">{msg.sender_name}</p>
@@ -139,7 +139,7 @@ function ChatPage({ user, onLogout }) {
           </div>
 
           {/* Input */}
-          <form onSubmit={sendMessage} className="p-4 bg-white border-t border-gray-200">
+          <form onSubmit={sendMessage} className="p-4 bg-white border-t-2 border-gray-200">
             <div className="flex space-x-3">
               <input
                 type="text"
@@ -147,12 +147,12 @@ function ChatPage({ user, onLogout }) {
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Type your message..."
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
               />
               <button
                 type="submit"
                 data-testid="send-button"
-                className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition font-semibold"
+                className="bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 transition font-semibold"
               >
                 Send
               </button>
@@ -161,7 +161,7 @@ function ChatPage({ user, onLogout }) {
         </div>
 
         {/* Aadhaar Notice */}
-        <div className="mt-6 bg-blue-50 border border-blue-200 text-blue-700 p-6 rounded-2xl">
+        <div className="mt-6 bg-blue-50 border-2 border-blue-200 text-blue-700 p-6 rounded-2xl">
           <strong className="block mb-2">🔒 Before completing the deal:</strong>
           <p>Both parties need to upload their Aadhaar card for verification. Go to{' '}
             <button onClick={() => navigate('/profile')} className="underline font-semibold hover:text-blue-800">

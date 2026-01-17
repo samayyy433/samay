@@ -96,14 +96,14 @@ function SupportChatPage({ user, onLogout }) {
       <div className="max-w-4xl mx-auto px-6 py-8">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-4xl font-bold">Support Chat</h1>
+            <h1 className="text-4xl font-bold text-blue-600">Support Chat</h1>
             <p className="text-gray-600 mt-2">Get help from our AI assistant</p>
           </div>
           {!isEscalated && messages.length > 0 && (
             <button
               onClick={escalateToCustomerCare}
               data-testid="escalate-button"
-              className="bg-orange-500 text-white px-5 py-2.5 rounded-xl hover:bg-orange-600 transition font-semibold"
+              className="bg-orange-500 text-white px-5 py-3 rounded-full hover:bg-orange-600 transition font-semibold"
             >
               Escalate to Human
             </button>
@@ -111,12 +111,12 @@ function SupportChatPage({ user, onLogout }) {
         </div>
 
         {isEscalated && (
-          <div className="bg-orange-50 border border-orange-200 text-orange-700 p-4 rounded-xl mb-6" data-testid="escalated-notice">
+          <div className="bg-orange-50 border-2 border-orange-200 text-orange-700 p-4 rounded-xl mb-6" data-testid="escalated-notice">
             <strong>Escalated to Customer Care</strong> - We'll reach out to you soon!
           </div>
         )}
 
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-white border-2 border-gray-200 rounded-2xl overflow-hidden shadow-sm">
           {/* Header */}
           <div className="bg-blue-600 text-white p-6">
             <h2 className="text-2xl font-bold">🤖 DeaLiT Support Bot</h2>
@@ -129,7 +129,7 @@ function SupportChatPage({ user, onLogout }) {
               <div className="text-center text-gray-500 py-12">
                 <div className="text-6xl mb-4">👋</div>
                 <p className="text-xl mb-4 font-semibold">Hi! I'm here to help!</p>
-                <div className="text-left max-w-md mx-auto bg-white border border-gray-200 rounded-xl p-6">
+                <div className="text-left max-w-md mx-auto bg-white border-2 border-gray-200 rounded-2xl p-6">
                   <p className="font-semibold mb-3">I can help you with:</p>
                   <ul className="space-y-2 text-sm text-gray-700">
                     <li>✓ How to list items</li>
@@ -151,7 +151,7 @@ function SupportChatPage({ user, onLogout }) {
                     className={`max-w-lg px-4 py-3 rounded-2xl ${
                       msg.is_from_user
                         ? 'bg-blue-600 text-white'
-                        : 'bg-white border border-gray-200 text-gray-800'
+                        : 'bg-white border-2 border-gray-200 text-gray-800'
                     }`}
                   >
                     <p className="text-xs font-semibold mb-1 opacity-75">{msg.user_name}</p>
@@ -165,7 +165,7 @@ function SupportChatPage({ user, onLogout }) {
             )}
             {loading && (
               <div className="flex justify-start mb-4">
-                <div className="bg-white border border-gray-200 px-4 py-3 rounded-2xl">
+                <div className="bg-white border-2 border-gray-200 px-4 py-3 rounded-2xl">
                   <div className="flex space-x-2">
                     <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
                     <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
@@ -178,7 +178,7 @@ function SupportChatPage({ user, onLogout }) {
           </div>
 
           {/* Input */}
-          <form onSubmit={sendMessage} className="p-4 bg-white border-t border-gray-200">
+          <form onSubmit={sendMessage} className="p-4 bg-white border-t-2 border-gray-200">
             <div className="flex space-x-3">
               <input
                 type="text"
@@ -186,14 +186,14 @@ function SupportChatPage({ user, onLogout }) {
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Type your question..."
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                 disabled={loading}
               />
               <button
                 type="submit"
                 disabled={loading}
                 data-testid="support-send-button"
-                className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition font-semibold disabled:opacity-50"
+                className="bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 transition font-semibold disabled:opacity-50"
               >
                 Send
               </button>
