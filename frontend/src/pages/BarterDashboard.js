@@ -44,34 +44,34 @@ function BarterDashboard({ user, onLogout }) {
 
   const getStatusColor = (status) => {
     const colors = {
-      pending: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-      accepted: 'bg-green-100 text-green-700 border-green-200',
-      rejected: 'bg-red-100 text-red-700 border-red-200',
-      completed: 'bg-blue-100 text-blue-700 border-blue-200',
-      cancelled: 'bg-gray-100 text-gray-700 border-gray-200'
+      pending: 'bg-yellow-500/20 text-yellow-400 border-yellow-500',
+      accepted: 'bg-orange-primary/20 text-orange-light border-orange-primary',
+      rejected: 'bg-red-500/20 text-red-400 border-red-500',
+      completed: 'bg-green-500/20 text-green-400 border-green-500',
+      cancelled: 'bg-dark-bg text-text-muted border-dark-border'
     };
-    return colors[status] || 'bg-gray-100 text-gray-700 border-gray-200';
+    return colors[status] || 'bg-dark-bg text-text-muted border-dark-border';
   };
 
   const RequestCard = ({ request, isSent }) => (
-    <div className="bg-white border-2 border-gray-200 rounded-2xl p-6 mb-4 hover:shadow-md transition" data-testid={`barter-card-${request.id}`}>
+    <div className="bg-dark-card border-2 border-dark-border rounded-2xl p-6 mb-4 hover:shadow-lg hover:border-orange-primary/50 transition" data-testid={`barter-card-${request.id}`}>
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
           <span className={`inline-block text-xs px-3 py-1 rounded-full font-semibold border-2 ${getStatusColor(request.status)} mb-3`}>
             {request.status.toUpperCase()}
           </span>
-          <p className="text-gray-700">
+          <p className="text-text-secondary">
             {isSent ? (
               <>
-                You offered <strong className="text-blue-600">{request.offered_item_title}</strong> for{' '}
-                <strong className="text-blue-600">{request.requested_item_title}</strong> from{' '}
-                <strong className="text-black">{request.owner_name}</strong>
+                You offered <strong className="text-orange-light">{request.offered_item_title}</strong> for{' '}
+                <strong className="text-orange-light">{request.requested_item_title}</strong> from{' '}
+                <strong className="text-text-primary">{request.owner_name}</strong>
               </>
             ) : (
               <>
-                <strong className="text-black">{request.requester_name}</strong> offered{' '}
-                <strong className="text-blue-600">{request.offered_item_title}</strong> for your{' '}
-                <strong className="text-blue-600">{request.requested_item_title}</strong>
+                <strong className="text-text-primary">{request.requester_name}</strong> offered{' '}
+                <strong className="text-orange-light">{request.offered_item_title}</strong> for your{' '}
+                <strong className="text-orange-light">{request.requested_item_title}</strong>
               </>
             )}
           </p>
@@ -84,14 +84,14 @@ function BarterDashboard({ user, onLogout }) {
             <button
               onClick={() => updateStatus(request.id, 'accepted')}
               data-testid={`accept-button-${request.id}`}
-              className="flex-1 bg-green-600 text-white py-3 rounded-full hover:bg-green-700 transition font-semibold"
+              className="flex-1 bg-orange-primary text-white py-3 rounded-full hover:bg-orange-hover transition font-semibold shadow-md"
             >
               Accept
             </button>
             <button
               onClick={() => updateStatus(request.id, 'rejected')}
               data-testid={`reject-button-${request.id}`}
-              className="flex-1 bg-red-50 text-red-600 border-2 border-red-200 py-3 rounded-full hover:bg-red-100 transition font-semibold"
+              className="flex-1 bg-red-500/20 text-red-400 border-2 border-red-500 py-3 rounded-full hover:bg-red-500/30 transition font-semibold"
             >
               Reject
             </button>
@@ -102,14 +102,14 @@ function BarterDashboard({ user, onLogout }) {
             <button
               onClick={() => navigate(`/chat/${request.id}`)}
               data-testid={`chat-button-${request.id}`}
-              className="flex-1 bg-blue-600 text-white py-3 rounded-full hover:bg-blue-700 transition font-semibold"
+              className="flex-1 bg-orange-primary text-white py-3 rounded-full hover:bg-orange-hover transition font-semibold shadow-md"
             >
               💬 Open Chat
             </button>
             <button
               onClick={() => updateStatus(request.id, 'completed')}
               data-testid={`complete-button-${request.id}`}
-              className="flex-1 bg-green-600 text-white py-3 rounded-full hover:bg-green-700 transition font-semibold"
+              className="flex-1 bg-green-500/20 text-green-400 border-2 border-green-500 py-3 rounded-full hover:bg-green-500/30 transition font-semibold"
             >
               Complete
             </button>
@@ -118,7 +118,7 @@ function BarterDashboard({ user, onLogout }) {
         {request.status === 'pending' && isSent && (
           <button
             onClick={() => updateStatus(request.id, 'cancelled')}
-            className="flex-1 bg-gray-100 text-gray-700 py-3 rounded-full hover:bg-gray-200 transition font-semibold"
+            className="flex-1 bg-dark-bg text-text-secondary border-2 border-dark-border py-3 rounded-full hover:bg-dark-border transition font-semibold"
           >
             Cancel
           </button>
@@ -128,24 +128,24 @@ function BarterDashboard({ user, onLogout }) {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-dark-bg">
       <Navigation user={user} onLogout={onLogout} />
 
       <div className="max-w-4xl mx-auto px-6 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-blue-600">My Swaps & Messages</h1>
-          <p className="text-gray-600 mt-2">Manage your barter requests</p>
+          <h1 className="text-4xl font-bold text-orange-primary">My Swaps & Messages</h1>
+          <p className="text-text-secondary mt-2">Manage your barter requests</p>
         </div>
 
         {/* Tabs */}
-        <div className="flex space-x-2 mb-6 bg-white border-2 border-gray-200 rounded-full p-2">
+        <div className="flex space-x-2 mb-6 bg-dark-card border-2 border-dark-border rounded-full p-2">
           <button
             onClick={() => setActiveTab('received')}
             data-testid="received-tab"
             className={`flex-1 px-6 py-3 rounded-full font-semibold transition ${
               activeTab === 'received'
-                ? 'bg-blue-600 text-white'
-                : 'text-gray-700 hover:bg-gray-50'
+                ? 'bg-orange-primary text-white shadow-lg'
+                : 'text-text-secondary hover:text-text-primary hover:bg-dark-bg'
             }`}
           >
             Received ({receivedRequests.length})
@@ -155,8 +155,8 @@ function BarterDashboard({ user, onLogout }) {
             data-testid="sent-tab"
             className={`flex-1 px-6 py-3 rounded-full font-semibold transition ${
               activeTab === 'sent'
-                ? 'bg-blue-600 text-white'
-                : 'text-gray-700 hover:bg-gray-50'
+                ? 'bg-orange-primary text-white shadow-lg'
+                : 'text-text-secondary hover:text-text-primary hover:bg-dark-bg'
             }`}
           >
             Sent ({sentRequests.length})
@@ -167,16 +167,16 @@ function BarterDashboard({ user, onLogout }) {
         {loading ? (
           <div className="text-center py-20">
             <div className="inline-flex space-x-2">
-              <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce"></div>
-              <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-              <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+              <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce"></div>
+              <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+              <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
             </div>
           </div>
         ) : activeTab === 'received' ? (
           receivedRequests.length === 0 ? (
-            <div className="bg-white border-2 border-gray-200 rounded-2xl p-12 text-center">
+            <div className="bg-dark-card border-2 border-dark-border rounded-2xl p-12 text-center">
               <div className="text-6xl mb-4">📥</div>
-              <p className="text-gray-500 text-lg">No barter requests received yet.</p>
+              <p className="text-text-secondary text-lg">No barter requests received yet.</p>
             </div>
           ) : (
             <div data-testid="received-requests">
@@ -186,9 +186,9 @@ function BarterDashboard({ user, onLogout }) {
             </div>
           )
         ) : sentRequests.length === 0 ? (
-          <div className="bg-white border-2 border-gray-200 rounded-2xl p-12 text-center">
+          <div className="bg-dark-card border-2 border-dark-border rounded-2xl p-12 text-center">
             <div className="text-6xl mb-4">📤</div>
-            <p className="text-gray-500 text-lg">No barter requests sent yet.</p>
+            <p className="text-text-secondary text-lg">No barter requests sent yet.</p>
           </div>
         ) : (
           <div data-testid="sent-requests">

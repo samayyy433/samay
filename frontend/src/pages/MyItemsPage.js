@@ -38,19 +38,19 @@ function MyItemsPage({ user, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-dark-bg">
       <Navigation user={user} onLogout={onLogout} />
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-bold text-blue-600">My Items</h1>
-            <p className="text-gray-600 mt-2">Manage your listings</p>
+            <h1 className="text-4xl font-bold text-orange-primary">My Items</h1>
+            <p className="text-text-secondary mt-2">Manage your listings</p>
           </div>
           <button
             onClick={() => navigate('/create-item')}
             data-testid="add-item-button"
-            className="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition"
+            className="bg-orange-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-orange-hover transition shadow-lg"
           >
             + Add Item
           </button>
@@ -59,18 +59,18 @@ function MyItemsPage({ user, onLogout }) {
         {loading ? (
           <div className="text-center py-20">
             <div className="inline-flex space-x-2">
-              <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce"></div>
-              <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-              <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+              <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce"></div>
+              <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+              <div className="w-3 h-3 bg-orange-primary rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
             </div>
           </div>
         ) : items.length === 0 ? (
-          <div className="text-center py-20 bg-white border border-gray-200 rounded-2xl">
+          <div className="text-center py-20 bg-dark-card border-2 border-dark-border rounded-2xl">
             <div className="text-6xl mb-4">📦</div>
-            <p className="text-gray-500 text-xl mb-6">You haven't listed any items yet.</p>
+            <p className="text-text-secondary text-xl mb-6">You haven't listed any items yet.</p>
             <button
               onClick={() => navigate('/create-item')}
-              className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition"
+              className="bg-orange-primary text-white px-8 py-3 rounded-full font-semibold hover:bg-orange-hover transition shadow-lg"
             >
               List Your First Item
             </button>
@@ -80,10 +80,10 @@ function MyItemsPage({ user, onLogout }) {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="bg-white border-2 border-gray-200 rounded-2xl overflow-hidden group"
+                className="bg-dark-card border-2 border-dark-border rounded-2xl overflow-hidden group hover:border-orange-primary transition"
                 data-testid={`my-item-${item.id}`}
               >
-                <div className="aspect-square overflow-hidden bg-gray-100">
+                <div className="aspect-square overflow-hidden bg-dark-bg">
                   <img
                     src={item.images[0]}
                     alt={item.title}
@@ -91,15 +91,15 @@ function MyItemsPage({ user, onLogout }) {
                   />
                 </div>
                 <div className="p-4">
-                  <h3 className="font-bold text-lg mb-2 line-clamp-2">{item.title}</h3>
+                  <h3 className="font-bold text-lg mb-2 line-clamp-2 text-text-primary">{item.title}</h3>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs bg-gray-100 px-3 py-1 rounded-lg capitalize">
+                    <span className="text-xs bg-dark-bg border border-dark-border text-text-secondary px-3 py-1 rounded-lg capitalize">
                       {item.condition.replace('_', ' ')}
                     </span>
-                    <span className={`text-xs px-3 py-1 rounded-full font-medium ${
+                    <span className={`text-xs px-3 py-1 rounded-full font-medium border-2 ${
                       item.status === 'available' 
-                        ? 'bg-green-100 text-green-700' 
-                        : 'bg-gray-100 text-gray-700'
+                        ? 'bg-orange-primary/20 text-orange-light border-orange-primary' 
+                        : 'bg-dark-bg text-text-muted border-dark-border'
                     }`}>
                       {item.status}
                     </span>
@@ -107,14 +107,14 @@ function MyItemsPage({ user, onLogout }) {
                   <div className="flex space-x-2">
                     <button
                       onClick={() => navigate(`/item/${item.id}`)}
-                      className="flex-1 bg-blue-600 text-white py-2.5 rounded-full hover:bg-blue-700 transition text-sm font-semibold"
+                      className="flex-1 bg-orange-primary text-white py-2.5 rounded-full hover:bg-orange-hover transition text-sm font-semibold shadow-md"
                       data-testid={`view-button-${item.id}`}
                     >
                       View
                     </button>
                     <button
                       onClick={() => deleteItem(item.id)}
-                      className="px-4 bg-red-50 text-red-600 border-2 border-red-200 py-2.5 rounded-full hover:bg-red-100 transition text-sm font-semibold"
+                      className="px-4 bg-red-500/20 text-red-400 border-2 border-red-500 py-2.5 rounded-full hover:bg-red-500/30 transition text-sm font-semibold"
                       data-testid={`delete-button-${item.id}`}
                     >
                       Delete
