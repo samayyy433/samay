@@ -74,8 +74,12 @@ function ItemDetailPage({ user, onLogout }) {
     return (
       <div className="min-h-screen bg-gray-50">
         <Navigation user={user} onLogout={onLogout} />
-        <div className="flex items-center justify-center py-12">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+        <div className="flex items-center justify-center py-20">
+          <div className="inline-flex space-x-2">
+            <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce"></div>
+            <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+            <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+          </div>
         </div>
       </div>
     );
@@ -85,137 +89,148 @@ function ItemDetailPage({ user, onLogout }) {
     <div className="min-h-screen bg-gray-50">
       <Navigation user={user} onLogout={onLogout} />
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-6 py-8">
         <button
           onClick={() => navigate(-1)}
-          className="text-purple-600 hover:text-purple-700 mb-4"
+          className="text-gray-600 hover:text-black mb-6"
           data-testid="back-button"
         >
           ← Back
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {/* Images */}
           <div>
-            <div className="bg-white rounded-lg shadow-md overflow-hidden mb-4">
-              <img
-                src={item.images[currentImage]}
-                alt={item.title}
-                className="w-full h-96 object-contain"
-                data-testid="main-image"
-              />
+            <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden mb-4">
+              <div className="aspect-square">
+                <img
+                  src={item.images[currentImage]}
+                  alt={item.title}
+                  className="w-full h-full object-cover"
+                  data-testid="main-image"
+                />
+              </div>
             </div>
             <div className="grid grid-cols-6 gap-2">
               {item.images.map((img, index) => (
-                <img
+                <button
                   key={index}
-                  src={img}
-                  alt={`Thumbnail ${index + 1}`}
                   onClick={() => setCurrentImage(index)}
-                  className={`w-full h-16 object-cover rounded cursor-pointer border-2 ${
-                    currentImage === index ? 'border-purple-600' : 'border-gray-200'
+                  className={`aspect-square rounded-xl overflow-hidden border-2 transition ${
+                    currentImage === index ? 'border-blue-600' : 'border-gray-200'
                   }`}
                   data-testid={`thumbnail-${index}`}
-                />
+                >
+                  <img
+                    src={img}
+                    alt={`Thumbnail ${index + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
               ))}
             </div>
           </div>
 
           {/* Details */}
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <h1 className="text-3xl font-bold mb-4 text-gray-800" data-testid="item-title">{item.title}</h1>
-            <div className="mb-4">
-              <span className="text-2xl text-purple-600 font-bold" data-testid="item-value">
-                ₹{item.estimated_value_min} - ₹{item.estimated_value_max}
-              </span>
-            </div>
-            <div className="space-y-3 mb-6">
-              <div className="flex items-center">
-                <span className="text-gray-600 w-24">Condition:</span>
-                <span className="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-medium">
-                  {item.condition}
+          <div>
+            <div className="bg-white border border-gray-200 rounded-2xl p-8">
+              <h1 className="text-4xl font-bold mb-4" data-testid="item-title">{item.title}</h1>
+              <div className="mb-6">
+                <span className="text-3xl text-blue-600 font-bold" data-testid="item-value">
+                  ₹{item.estimated_value_min} - ₹{item.estimated_value_max}
                 </span>
               </div>
-              {item.category && (
-                <div className="flex items-center">
-                  <span className="text-gray-600 w-24">Category:</span>
-                  <span className="text-gray-800">{item.category}</span>
+              
+              <div className="space-y-4 mb-6 pb-6 border-b border-gray-200">
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-600 font-medium">Condition:</span>
+                  <span className="bg-gray-100 px-4 py-2 rounded-lg font-medium capitalize">
+                    {item.condition.replace('_', ' ')}
+                  </span>
+                </div>
+                {item.category && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600 font-medium">Category:</span>
+                    <span className="font-medium">{item.category}</span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-600 font-medium">Owner:</span>
+                  <span className="font-medium">{item.user_name}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-600 font-medium">Location:</span>
+                  <span className="font-medium">{item.user_city || 'India'}</span>
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <h3 className="font-bold text-lg mb-3">Description</h3>
+                <p className="text-gray-700 leading-relaxed" data-testid="item-description">{item.description}</p>
+              </div>
+
+              {/* Barter Request */}
+              {myItems.length > 0 ? (
+                <div className="pt-6 border-t border-gray-200">
+                  <h3 className="font-bold text-lg mb-4">Request Barter</h3>
+                  <select
+                    value={selectedItemId}
+                    onChange={(e) => setSelectedItemId(e.target.value)}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl mb-4 focus:ring-2 focus:ring-blue-500 outline-none"
+                    data-testid="select-my-item"
+                  >
+                    <option value="">Select your item to offer</option>
+                    {myItems.map((myItem) => (
+                      <option key={myItem.id} value={myItem.id}>
+                        {myItem.title} (₹{myItem.estimated_value_min}-{myItem.estimated_value_max})
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    onClick={sendBarterRequest}
+                    data-testid="send-barter-request-button"
+                    className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+                  >
+                    Send Barter Request
+                  </button>
+                </div>
+              ) : (
+                <div className="pt-6 border-t border-gray-200">
+                  <p className="text-gray-600 mb-4">List an item first to request a barter.</p>
+                  <button
+                    onClick={() => navigate('/create-item')}
+                    className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+                  >
+                    List Your Item
+                  </button>
                 </div>
               )}
-              <div className="flex items-center">
-                <span className="text-gray-600 w-24">Owner:</span>
-                <span className="text-gray-800">{item.user_name}</span>
-              </div>
-              <div className="flex items-center">
-                <span className="text-gray-600 w-24">Location:</span>
-                <span className="text-gray-800">{item.user_city || 'Not specified'}</span>
-              </div>
             </div>
-            <div className="mb-6">
-              <h3 className="font-semibold text-gray-800 mb-2">Description</h3>
-              <p className="text-gray-600" data-testid="item-description">{item.description}</p>
-            </div>
-
-            {/* Barter Request */}
-            {myItems.length > 0 && (
-              <div className="border-t pt-6">
-                <h3 className="font-semibold text-gray-800 mb-3">Request Barter</h3>
-                <select
-                  value={selectedItemId}
-                  onChange={(e) => setSelectedItemId(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-purple-500"
-                  data-testid="select-my-item"
-                >
-                  <option value="">Select your item to offer</option>
-                  {myItems.map((myItem) => (
-                    <option key={myItem.id} value={myItem.id}>
-                      {myItem.title} (₹{myItem.estimated_value_min}-{myItem.estimated_value_max})
-                    </option>
-                  ))}
-                </select>
-                <button
-                  onClick={sendBarterRequest}
-                  data-testid="send-barter-request-button"
-                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition"
-                >
-                  Send Barter Request
-                </button>
-              </div>
-            )}
-            {myItems.length === 0 && (
-              <div className="border-t pt-6">
-                <p className="text-gray-600 mb-4">You need to list an item first to request a barter.</p>
-                <button
-                  onClick={() => navigate('/create-item')}
-                  className="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition"
-                >
-                  List Your Item
-                </button>
-              </div>
-            )}
           </div>
         </div>
 
-        {/* Similar Items Suggestions */}
+        {/* Suggestions */}
         {suggestions.length > 0 && (
           <div>
-            <h2 className="text-2xl font-bold mb-4 text-gray-800">Your Items in Similar Value Range</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6" data-testid="suggestions-grid">
+            <h2 className="text-3xl font-bold mb-6">Your Items in Similar Range</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4" data-testid="suggestions-grid">
               {suggestions.map((suggestion) => (
                 <div
                   key={suggestion.id}
-                  className="bg-white rounded-lg shadow-md overflow-hidden"
+                  className="bg-white border border-gray-200 rounded-2xl overflow-hidden cursor-pointer hover:shadow-lg transition"
                   data-testid={`suggestion-${suggestion.id}`}
                 >
-                  <img
-                    src={suggestion.images[0]}
-                    alt={suggestion.title}
-                    className="w-full h-40 object-cover"
-                  />
+                  <div className="aspect-square">
+                    <img
+                      src={suggestion.images[0]}
+                      alt={suggestion.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <div className="p-3">
-                    <h4 className="font-semibold text-sm mb-2">{suggestion.title}</h4>
-                    <p className="text-purple-600 text-sm font-semibold">
-                      ₹{suggestion.estimated_value_min} - ₹{suggestion.estimated_value_max}
+                    <h4 className="font-semibold text-sm mb-1 line-clamp-1">{suggestion.title}</h4>
+                    <p className="text-blue-600 text-sm font-bold">
+                      ₹{suggestion.estimated_value_min} - {suggestion.estimated_value_max}
                     </p>
                   </div>
                 </div>
