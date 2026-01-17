@@ -225,29 +225,29 @@ function HomePage({ user, onLogout }) {
 
         {/* How It Works */}
         <div className="mt-20 py-16 border-t-2 border-gray-200">
-          <h2 className="text-4xl font-bold text-center text-blue-600 mb-12">How It Works</h2>
+          <h2 className="text-4xl font-bold text-center text-transparent bg-clip-text bg-gradient-to-r from-silver-500 to-silver-700 mb-12">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             <div className="text-center">
-              <div className="w-24 h-24 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold">
+              <div className="w-24 h-24 bg-gradient-to-br from-silver-400 to-silver-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
                 1
               </div>
-              <h3 className="text-2xl font-bold text-blue-600 mb-3">List Your Item</h3>
+              <h3 className="text-2xl font-bold text-silver-700 mb-3">List Your Item</h3>
               <p className="text-gray-600">Add your item to the app.</p>
             </div>
 
             <div className="text-center">
-              <div className="w-24 h-24 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold">
+              <div className="w-24 h-24 bg-gradient-to-br from-silver-400 to-silver-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
                 2
               </div>
-              <h3 className="text-2xl font-bold text-blue-600 mb-3">Propose a Swap</h3>
+              <h3 className="text-2xl font-bold text-silver-700 mb-3">Propose a Swap</h3>
               <p className="text-gray-600">Find and offer an exchange.</p>
             </div>
 
             <div className="text-center">
-              <div className="w-24 h-24 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold">
+              <div className="w-24 h-24 bg-gradient-to-br from-silver-400 to-silver-600 text-white rounded-full flex items-center justify-center mx-auto mb-6 text-4xl font-bold shadow-lg">
                 3
               </div>
-              <h3 className="text-2xl font-bold text-blue-600 mb-3">Exchange & Enjoy</h3>
+              <h3 className="text-2xl font-bold text-silver-700 mb-3">Exchange & Enjoy</h3>
               <p className="text-gray-600">Meet up and swap your items.</p>
             </div>
           </div>
@@ -256,11 +256,11 @@ function HomePage({ user, onLogout }) {
         {/* Footer Links */}
         <div className="mt-12 pt-8 border-t border-gray-300 text-center">
           <div className="flex justify-center space-x-8 text-gray-600 text-sm">
-            <button className="hover:text-blue-600">About</button>
-            <button className="hover:text-blue-600">Safety Tips</button>
-            <button onClick={() => navigate('/support')} className="hover:text-blue-600">Contact Us</button>
-            <button className="hover:text-blue-600">Privacy Policy</button>
-            <button className="hover:text-blue-600">Terms & Conditions</button>
+            <button className="hover:text-silver-600">About</button>
+            <button className="hover:text-silver-600">Safety Tips</button>
+            <button onClick={() => navigate('/support')} className="hover:text-silver-600">Contact Us</button>
+            <button className="hover:text-silver-600">Privacy Policy</button>
+            <button className="hover:text-silver-600">Terms & Conditions</button>
           </div>
           <p className="text-gray-500 text-sm mt-4">© 2026 DeaLiT. All rights reserved.</p>
         </div>
